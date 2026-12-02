@@ -89,6 +89,7 @@ main{max-width:600px;margin:auto;padding:20px 17px 65px;min-height:100vh}button{
 [data-page="memories"] .panel:after{content:'♡'}
 @media(prefers-reduced-motion:reduce){.memory-couple,.memory-note,[data-page] .panel:before,[data-page] .panel:after{animation:none!important}}
 .song-info .song-duration{display:inline-block;margin-inline-start:.55em;font-size:12px;font-weight:600;color:#765b65;white-space:nowrap}.led-connection{margin:14px 0 18px}.led-connection .status{margin-top:8px}.led-connection .primary:disabled{opacity:.75}
+#continueTouch:disabled{opacity:.55;cursor:default}
 </style>
 <style id="revision-six">
 .elderly-scene{width:min(100%,305px);margin:0 auto 8px}
@@ -266,10 +267,11 @@ main{max-width:600px;margin:auto;padding:20px 17px 65px;min-height:100vh}button{
 <button class="song" data-song="yuki"><span aria-hidden="true" class="song-icon">❄️</span><span class="song-info"><strong>雪（ゆきやこんこ）<span class="song-duration">約21秒</span></strong><small>冬の景色を思い出す懐かしい唱歌</small></span><span aria-hidden="true" class="song-check">✓</span></button>
 </div><div hidden="" id="classicSongs"><button class="song elise" data-song="elise"><span aria-hidden="true" class="song-icon">🎻</span><span class="song-info"><strong>エリーゼのために<span class="song-duration">約35秒</span></strong><small>7つの楽器で奏でるクラシック</small></span><span aria-hidden="true" class="song-check">✓</span></button>
 </div></div><p aria-live="polite" class="muted" id="loading">ジャンルを選んでください。</p></div></section>
-<section class="page" data-page="connect" hidden=""><button class="back" id="backChoose">♫　曲を選び直す</button><div class="panel"><div class="step-title">STEP 2 / 4 · TouchMeを接続</div><h2>TouchMeを<br/>接続しましょう</h2><p class="connect-instructions">TouchMeを端末につないで、<br/>下のボタンで接続してください。</p>
+<section class="page" data-page="connect" hidden=""><button class="back" id="backChoose">♫　曲を選び直す</button><div class="panel"><div class="step-title">STEP 2 / 4 · 機器を接続</div><h2>機器を接続しましょう</h2><p class="connect-instructions">TouchMeを端末につないで、<br/>下のボタンで接続してください。</p>
 <button class="primary" id="connect">TouchMeを接続する</button><div class="status" id="status" role="status">○ 未接続｜「TouchMeを接続する」を押してください。</div>
-<button class="secondary full" id="demoTouch" type="button">TouchMeなしで音を試す　→</button><p class="small" id="connectHint" style="text-align:center">接続が完了すると、自動で音楽画面に進みます。</p><details><summary>接続ログを表示</summary><div id="log"></div></details></div></section>
-<section class="page" data-page="touch" hidden=""><button class="back" id="backConnect">←　TouchMe接続画面に戻る</button><div class="panel"><div class="step-title">STEP 3 / 4 · ふれあって奏でる</div><h2>ふれあって、<br/>音楽を完成させよう</h2><p class="muted">手をつなぎ、触れ合うと音楽が流れます。</p>
+<button class="primary" id="continueTouch" type="button" disabled>演奏画面へ進む　→</button>
+<button class="secondary full" id="demoTouch" type="button">TouchMeなしで音を試す　→</button><p class="small" id="connectHint" style="text-align:center">LEDを使う場合はここで接続してください。LEDなしでも進めます。</p><details><summary>接続ログを表示</summary><div id="log"></div></details></div></section>
+<section class="page" data-page="touch" hidden=""><button class="back" id="backConnect">←　接続画面に戻る</button><div class="panel"><div class="step-title">STEP 3 / 4 · ふれあって奏でる</div><h2>ふれあって、<br/>音楽を完成させよう</h2><p class="muted">手をつなぎ、触れ合うと音楽が流れます。</p>
 <div class="mini-label">ふれあいの変化</div><div class="big" id="cc">音楽の変化：待機中</div><div aria-label="7段階の音楽の変化" class="bar" id="bar"></div><div class="small" id="stage">ふれあうと音楽が変化します</div><div class="demo-levels" hidden="" id="demoLevels"><p class="small">音楽の変化を7段階で試せます</p><div aria-label="音楽の変化の段階" class="level-buttons"><button data-level="1" type="button">1</button><button data-level="2" type="button">2</button><button data-level="3" type="button">3</button><button data-level="4" type="button">4</button><button data-level="5" type="button">5</button><button data-level="6" type="button">6</button><button data-level="7" type="button">7</button></div></div><p aria-live="polite" class="small" id="playstate">音源未準備</p>
 <div class="row"><button class="secondary" id="test">▶ 音のテスト</button><button class="secondary" id="stop">■ 停止</button></div><div class="tip">🌷 ふれあいをやめると一時停止。もう一度ふれると、続きから流れます。</div><button class="primary" id="goMemories">思い出を話す　→</button><button class="nav-action" id="changeSongTouch" type="button">♫　曲を選び直す　←</button></div></section>
 <section class="page" data-page="memories" hidden=""><button class="back" id="backTouch">♫　音楽の画面に戻る</button><div class="panel"><div class="step-title">STEP 4 / 4 · 思い出を話す</div><h2>思い出を、<br>話してみよう</br></h2><p class="muted">音楽を聴いて感じたことを、自由にお話ししてください。</p><div aria-hidden="true" class="memory-intro">
@@ -302,9 +304,9 @@ const STAGE_LABELS={
 };
 function update(p){progress=clamp(p);let v=volumes(progress);if(ctx)gains.forEach((g,i)=>g.gain.setTargetAtTime(v[i],ctx.currentTime,.055));let stage=Math.min(7,Math.max(1,Math.floor(progress*7)+1));document.querySelectorAll('.seg').forEach((e,i)=>e.classList.toggle('on',i<stage));let labels=STAGE_LABELS[ready]||STAGE_LABELS.default;$('stage').textContent=labels[stage-1];$('cc').textContent='音楽の変化：'+stage+' / 7'}
 function halt(reset=false){if(playing){offset=(offset+ctx.currentTime-startAt)%buffers[0].duration;sources.forEach(s=>{try{s.stop()}catch(e){}})}sources=[];playing=false;if(reset)offset=0;$('playstate').textContent=reset?'停止中':'一時停止中'}
-async function play(){if(!ready||!buffers.length){setStatus('先に曲を選んでください。');return}await ctx.resume();if(playing)return;startAt=ctx.currentTime;sources=buffers.map((buf,i)=>{let s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.connect(gains[i]);s.start(0,offset%buf.duration);return s});playing=true;$('playstate').textContent='♪ 再生中：'+SONGS[ready].name}
+async function play(){if(!ready||!buffers.length){setStatus('先に曲を選んでください。');return}await ctx.resume();if(playing)return;startAt=ctx.currentTime;sources=buffers.map((buf,i)=>{let s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.connect(gains[i]);s.start(0,offset%buf.duration);return s});playing=true;$('playstate').textContent='♪ 再生中'}
 async function loadSelectedSong(){try{if(testing){testing=false;$('test').textContent='▶ 音のテスト'};halt(true);ready='';$('loading').textContent='音源を読み込み中…（通信環境によって時間がかかります）';if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();let compressor=ctx.createDynamicsCompressor();compressor.threshold.value=-16;compressor.ratio.value=4;compressor.connect(ctx.destination);master=ctx.createGain();master.gain.value=.85;master.connect(compressor)}await ctx.resume();const song=choice;const results=await Promise.all(SONGS[song].files.map(async f=>{let r=await fetch('./'+f+(song==='harugakita'?'?v=harugakita-b1fb72e':'?v=music-ui-20261013'));if(!r.ok)throw Error(f+' が見つかりません (HTTP '+r.status+')');return await ctx.decodeAudioData(await r.arrayBuffer())}));buffers=results;gains.forEach(g=>g.disconnect());gains=buffers.map(()=>{let g=ctx.createGain();g.gain.value=0;g.connect(master);return g});ready=song;offset=0;update(0);$('loading').textContent='✓ 「'+SONGS[song].name+'」の7音源を準備できました！';$('playstate').textContent='再生待ち';log('Loaded '+song); showPage('connect')}catch(e){$('loading').textContent='読み込みエラー：'+e.message;log('ERROR '+e.message)}}
-function onMidi(ev){if(!activeTouchInput||ev.currentTarget!==activeTouchInput)return;const d=ev.data||[],status=d[0]&0xF0,number=d[1],value=d[2];if(status===0xB0&&number===90){smoothed+=.12*(value-smoothed);let p=clamp((smoothed-low)/(high-low));update(p);return}if(status===0x90&&value>0){noteActive=true;clearTimeout(releaseTimer);if(!testing)play().catch(e=>log('play error '+e.message));log('note on '+number)}else if(status===0x80||(status===0x90&&value===0)){noteActive=false;clearTimeout(releaseTimer);releaseTimer=setTimeout(()=>{if(!noteActive&&!testing)halt(false)},250);log('note off '+number)}}
+function onMidi(ev){if(document.querySelector('[data-page="touch"]').hidden)return;if(!activeTouchInput||ev.currentTarget!==activeTouchInput)return;const d=ev.data||[],status=d[0]&0xF0,number=d[1],value=d[2];if(status===0xB0&&number===90){smoothed+=.12*(value-smoothed);let p=clamp((smoothed-low)/(high-low));update(p);return}if(status===0x90&&value>0){noteActive=true;clearTimeout(releaseTimer);if(!testing)play().catch(e=>log('play error '+e.message));log('note on '+number)}else if(status===0x80||(status===0x90&&value===0)){noteActive=false;clearTimeout(releaseTimer);releaseTimer=setTimeout(()=>{if(!noteActive&&!testing)halt(false)},250);log('note off '+number)}}
 // 接続完了はTouchMe本体のMIDI入力が存在し、open()が成功した場合のみ表示する。
 let activeTouchInput=null;
 let connectionAttempt=0;
@@ -315,6 +317,7 @@ function disconnectTouch(){
   if(!testing&&playing)halt(false);
   setStatus('○ 未接続｜TouchMeを接続してください。');
   $('connect').textContent='TouchMeを接続する';
+  $('continueTouch').disabled=true;
 }
 async function refreshTouchConnection(){
   if(!midi)return;
@@ -334,9 +337,8 @@ async function refreshTouchConnection(){
     }
     activeTouchInput=input;
     input.onmidimessage=onMidi;
-    setStatus('✓ TouchMe 接続完了！');$('connectHint').textContent='✓ 接続できました。音楽画面に移動します。';
+    setStatus('✓ TouchMe 接続完了！');$('continueTouch').disabled=false;
     $('connect').textContent='✓ 接続完了';
-    if(document.querySelector('[data-page="connect"]')?.hidden===false){demoMode=false;$('demoLevels').hidden=true;showPage('touch');}
     log('TouchMe connected: '+(input.name||''));
   }catch(e){
     if(attempt!==connectionAttempt)return;
@@ -409,6 +411,7 @@ $('backWelcome').onclick=()=>showPage('welcome');
 $('backChoose').onclick=()=>{if(testing){$('stop').click()}showGenres();showPage('choose')};
 $('changeSongTouch').onclick=()=>{if(testing)$('stop').click();showGenres();showPage('choose')};
 $('backConnect').onclick=()=>{if(testing)$('stop').click();showPage('connect')};
+$('continueTouch').onclick=()=>{if(!activeTouchInput)return;demoMode=false;$('demoLevels').hidden=true;showPage('touch');update(0);};
 $('demoTouch').onclick=()=>{demoMode=true;$('demoLevels').hidden=false;showPage('touch');update(0);};
 document.querySelectorAll('[data-level]').forEach(b=>b.onclick=async()=>{if(!demoMode)return;let n=Number(b.dataset.level);update((n-1+.25)/7);document.querySelectorAll('[data-level]').forEach(x=>x.classList.toggle('selected',x===b));if(!testing){testing=true;$('test').textContent='⏸ テストを止める';await play();}});
 $('goMemories').onclick=()=>{if(testing){$('stop').click()}showPage('memories')};
@@ -438,7 +441,7 @@ ledStatus.className = 'status';
 ledStatus.textContent = '○ 未接続｜LEDを接続すると、演奏に合わせて光ります。';
 ledStatus.setAttribute('role', 'status');
 ledConnection.append(ledButton, ledStatus);
-document.getElementById('cc').before(ledConnection);
+document.getElementById('continueTouch').before(ledConnection);
 
 let usbLedWriter = null, usbLedPort = null, bluetoothLed = null;
 let lastLedLevel = -1;
