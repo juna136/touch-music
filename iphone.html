@@ -467,8 +467,27 @@ function sendLedLevel(level) {
         });
     }
 }
+let ledCycleTimer = null;
+let ledCycleColor = 7;
+function stopLedCycle() {
+    if (ledCycleTimer !== null) clearInterval(ledCycleTimer);
+    ledCycleTimer = null;
+}
 function syncLed() {
-    sendLedLevel(playing ? Math.min(7, Math.floor(progress * 7) + 1) : 0);
+    const stage = playing ? Math.min(7, Math.floor(progress * 7) + 1) : 0;
+    if (stage !== 7 || (!usbLedWriter && !bluetoothLed)) {
+        stopLedCycle();
+        sendLedLevel([0, 1, 1, 3, 3, 5, 5, 0][stage]);
+        return;
+    }
+    if (ledCycleTimer !== null) return;
+    ledCycleColor = 7;
+    sendLedLevel(ledCycleColor);
+    ledCycleTimer = setInterval(() => {
+        if (!usbLedWriter && !bluetoothLed) { stopLedCycle(); return; }
+        ledCycleColor = ledCycleColor % 7 + 1;
+        sendLedLevel(ledCycleColor);
+    }, 1000);
 }
 
 ledButton.onclick = async () => {
