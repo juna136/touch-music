@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#f9f3e7" name="theme-color"/><title>re:melo ｜ リメロ</title><style>:root{--ink:#49392e;--rose:#805247;--wine:#624437;--soft:#695747;--line:#dfd2c1;--paper:#f9f3e7;--g:clamp(8px,2dvh,20px);--btn:clamp(48px,7.7dvh,62px);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans CJK JP","Yu Gothic",sans-serif;color:var(--ink);background:#f6efec}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body,p,h1,h2{margin:0}body{background:var(--paper);min-height:100dvh}
+[hidden],.petals,.step-title,.tip,.mini-label,.song small,.genre-back,:empty:is(p,#genreHeading){display:none!important}
+main{max-width:540px;margin:auto;padding:max(12px,env(safe-area-inset-top)) clamp(17px,5vw,30px) max(16px,env(safe-area-inset-bottom))}
+header,.logo,.logo i,.row,.song,.bar,.level-buttons{display:flex;align-items:center}
+header{justify-content:space-between;margin-bottom:clamp(9px,2.7dvh,28px)}
+.logo{font:700 26px/1 Georgia,serif;color:var(--wine);letter-spacing:-1.3px;gap:8px}
+.logo i{gap:2px;transform:rotate(-12deg)}.logo b{background:currentColor;width:.13em;height:.35em;border-radius:20px}.logo b:nth-child(2){height:.72em}.logo b:nth-child(3){height:.98em;background:#bb7768}.logo b:nth-child(4){height:.57em}
+button{font:inherit;color:inherit;font-weight:650;border:none;cursor:pointer;background:none;padding:0;min-height:44px;touch-action:manipulation;transition:transform .18s,background .25s}
+button:active:not(:disabled){transform:scale(.975)}button:focus-visible{outline:3px solid #438781;outline-offset:2px}button:disabled{cursor:default;background:#e7dfd3;color:#695d50;box-shadow:none}
+.back{color:var(--wine);font-size:16px}.back:not(#reveal):before{content:"";display:inline-block;width:9px;height:9px;border:solid;border-width:0 0 2px 2px;transform:rotate(45deg);margin:0 6px 1px 3px}
+.primary,.secondary,.nav-action{display:block;width:100%;min-height:var(--btn);background:#ffffffdf;border:1px solid #d9c8b3;color:var(--wine);border-radius:18px;font-size:18px;margin-top:var(--g);padding:6px;letter-spacing:.02em}
+.primary{background:linear-gradient(105deg,#805247,#805247);color:white;box-shadow:0 7px 16px #75482e1c;border:none}
+#newSong,.nav-action,#demoTouch{border:none;box-shadow:none;background:transparent;font-size:16px;min-height:44px}
+h1,h2{font-weight:750;letter-spacing:.013em;text-wrap:balance;outline:none}h2{font-size:clamp(21px,6.4vw,30px);line-height:1.45;margin-bottom:var(--g)}
+.panel{animation:enter .4s both}@keyframes enter{from{opacity:.2;transform:translateY(6px)}}
+.welcome{text-align:center;min-height:min(865px,calc(100dvh - 42px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:10px}
+.welcome .logo{font-size:42px}.elderly-scene{width:100%;mix-blend-mode:multiply}.elderly-art{display:block;width:100%;height:min(35dvh,322px);object-fit:contain}
+h1{font-size:clamp(23px,6.8vw,33px);line-height:1.52}.welcome p,.muted,.connect-instructions{color:var(--soft);line-height:1.7}.welcome p{font-size:18px}#begin{font-size:21px;margin:0}
+#modes{display:grid;gap:var(--g);margin-top:clamp(15px,3dvh,34px)}
+.genre-card{position:relative;overflow:hidden;text-align:left;border-radius:30px;padding:0 7%;display:flex;flex-direction:column;justify-content:center;min-height:clamp(167px,31dvh,273px);background:linear-gradient(124deg,#f7e9db,#efd1bf);color:#704335}
+#known{background:linear-gradient(124deg,#edf0e1,#d9dfc4);color:#455234}
+.genre-card svg{width:45%;position:absolute;right:-3%;top:13%;transform:rotate(-6deg)}
+.genre-card strong{font-size:clamp(25px,7vw,32px);letter-spacing:.04em}.genre-card small{color:var(--ink);font-size:clamp(14px,4.2vw,18px);font-weight:500;line-height:1.62;margin-top:10px}
+.genre-card:after{content:"→";position:absolute;bottom:9%;right:6%;font:24px/41px sans-serif;width:42px;border-radius:50%;background:#ffffffb0;text-align:center}
+[data-page=choose]:has(#again:not([hidden])) #backWelcome,[data-page=choose]:has(#again:not([hidden])) h2{visibility:hidden;height:0;margin:0;position:absolute}
+[data-page=choose]:has(#again:not([hidden])) header{justify-content:end;min-height:44px}
+[data-page=choose]{position:relative}#again{position:absolute;top:0;left:0}
+.panel:has(#again:not([hidden])){animation:none}
+#guide{font-weight:700;color:var(--ink);font-size:clamp(17px,5.1vw,22px);margin:0 0 var(--g)}
+#folkSongs{border-radius:22px;overflow:hidden;background:white;box-shadow:0 6px 30px #58324209;counter-reset:track}
+.song{width:100%;text-align:left;gap:12px;padding:0 4%;min-height:clamp(46px,9.25dvh,78px);counter-increment:track}
+.song+.song{border-top:1px solid #eee7db}.song-icon{display:grid;place-items:center;background:#f5e2d6;border-radius:50%;width:36px;height:36px;color:#883552;font-size:15px;font-weight:650}.song-icon:before{content:counter(track,decimal-leading-zero)}
+.song:nth-child(3n+1) .song-icon{color:#4c613c;background:#e7eddc}.song:nth-child(3n) .song-icon{background:#faecd8;color:#87552b}
+.song-info{flex:1}.song strong{display:flex;align-items:center;justify-content:space-between;font-size:clamp(15px,4.45vw,19px)}.song-duration{font-size:14px;font-weight:500;color:#745d64}.song-check{border:1.5px solid #d7b7be;border-radius:50%;width:23px;line-height:20px;text-align:center;color:transparent}
+.song.selected{background:#f1dfcf}.selected .song-check{color:white;background:var(--rose);border-color:var(--rose)}
+.panel:has(#draw[hidden]) .song-check{border:none;width:10px}.panel:has(#draw[hidden]) .song-check:before{content:"›";color:#805247;font-size:25px}
+#loading,.small,.status{color:var(--soft);font-size:15px}#loading{padding-top:6px}
+#connect,.led-connection button{background:#fff;border:1px solid #d9c8b3;box-shadow:none;color:var(--wine);margin:0;border-radius:18px}
+.status{text-align:center;margin:9px 0 0;line-height:1.45;overflow-wrap:anywhere}
+.connect-instructions{margin-bottom:var(--g)}.led-connection{margin:var(--g) 0;padding-bottom:var(--g);border-bottom:1px solid var(--line)}
+#connectHint{margin-top:8px}#answer{font-weight:700;font-size:21px;margin-top:var(--g)}#reveal{padding:0 18px;background:white;border:1px solid #d9c8b3;border-radius:26px;margin:9px auto 0}
+[data-page=touch] .panel{text-align:center}.meter{padding:clamp(16px,4dvh,42px) 18px;background:#fff;border-radius:26px;margin:var(--g) 0;box-shadow:0 10px 36px #7c46530b}
+.big{font-size:21px;color:var(--wine);font-weight:700}.bar{gap:6px;height:clamp(40px,8dvh,77px);justify-content:center;margin:10px auto}
+
+.seg{background:#ede7dc;flex:1;height:42%;border-radius:25px;transition:height .45s,background-color .6s ease}
+.seg.on{background-color:var(--tone);height:70%}
+.seg.on:nth-child(n+3){height:85%}
+.seg.on:nth-child(n+5){height:96%}
+.bar:not(.full) .seg.on:nth-child(6){background-color:#afbdef}
+.bar.full .seg{height:96%;background-color:var(--tone);box-shadow:0 3px 13px color-mix(in srgb,var(--tone) 38%,transparent)}
+@media(prefers-reduced-motion:no-preference){
+.bar.full .seg{animation:rainbow 7s ease-in-out var(--phase) infinite}
+}
+@keyframes rainbow{
+0.00000%{background-color:#f2abb4}
+14.28571%{background-color:#f7bf98}
+28.57143%{background-color:#f6db8d}
+42.85714%{background-color:#acdfbc}
+57.14286%{background-color:#a6dfe5}
+71.42857%{background-color:#a7c6ee}
+85.71429%{background-color:#cfb7ec}
+100%{background-color:#f2abb4}}
+#stage{font-size:17px;color:var(--ink)}.level-buttons,.row{gap:7px}.level-buttons button{flex:1;background:white;border-radius:12px}.level-buttons button[aria-pressed=true],.level-buttons .active{background:var(--wine);color:white}
+.demo-levels p{margin-bottom:7px}#playstate{margin-top:8px}.row button{min-height:46px}
+.memory-intro{height:clamp(76px,17dvh,172px);position:relative;display:flex;align-items:center;justify-content:center;gap:36px;background:radial-gradient(ellipse closest-side,#ffddd7,transparent)}
+.floating-note{display:inline-block;animation:float 3.4s ease-in-out infinite alternate;color:#bd6381;font-size:30px}.n2{animation-delay:-2s;font-size:48px}.n3{animation-delay:-1s;color:#cf9054}
+@keyframes float{from{transform:translateY(8px) rotate(9deg)}to{transform:translateY(-11px) rotate(-10deg)}}
+.question-counter{color:var(--wine);font-weight:700;margin:4px 0 10px}
+.q{padding:22px;background:white;border-radius:25px 25px 25px 5px;box-shadow:0 8px 28px #6c304509;font-size:clamp(21px,5.9vw,26px);font-weight:600;line-height:1.65;min-height:15dvh;display:flex;align-items:center;line-break:strict;text-wrap:pretty}
+@media(max-width:365px){.song{gap:6px;padding:0 3%}.song-icon{width:29px;height:29px}.genre-card svg{width:39%}.welcome p,.muted,.connect-instructions{font-size:16px}}
+@media(max-height:740px){:root{--g:10px;--btn:48px}header{margin-bottom:12px}.meter{padding:13px}.bar{height:38px;margin:5px auto}#answer{font-size:18px}.memory-intro{height:12dvh}.q{padding:15px}.status{font-size:14px}.page:has(#demoLevels:not([hidden])) .muted{display:none}}
+@media(max-height:660px){:root{--g:7px;--btn:44px}header{margin-bottom:6px}main{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}.memory-intro{height:62px}.q{font-size:20px;padding:13px}.welcome .logo{font-size:34px}.connect-instructions,#connectHint,[data-page=touch] .muted,[data-page=memories] .muted{display:none}#stage,.small{font-size:14px}.meter{padding:8px}.row button{font-size:16px}.demo-levels p{display:none}#playstate{margin:3px 0}.song{min-height:9dvh}}
+@media(min-width:760px){main{padding-block:32px}.welcome{min-height:min(835px,91dvh)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{display:none;font-size:14px;color:var(--soft);text-align:center}
+main:has(.page[data-page=welcome]:not([hidden])) footer{display:block}
+summary{padding:9px 0;text-align:center;font-size:14px;cursor:pointer;color:var(--soft)}
+details[open]{text-align:left;overflow-wrap:anywhere}
+.welcome{min-height:min(810px,calc(100dvh - 85px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+.elderly-art{border-radius:46% 54% 48% 52%/58% 45% 55% 42%;object-fit:cover;width:min(100%,49dvh);margin:auto}
+.row #test{flex:1.45}.row #stop{flex:1}
+#loading:not(:empty){position:fixed;bottom:16px;left:5%;width:90%;background:#594539;color:white;border-radius:16px;padding:13px;text-align:center;pointer-events:none}
+[data-page=touch]:has(.demo-levels[hidden]) .meter{margin-block:clamp(12px,3dvh,38px)}
+@media(max-height:610px){.elderly-art{height:30dvh;width:43dvh}.welcome{gap:5px}.genre-card{min-height:32dvh}.meter{margin:5px 0}#reveal{margin-top:3px}}
+@media(min-height:741px){#modes{margin-top:4dvh}.genre-card{min-height:min(33dvh,295px)}.meter{padding-block:3dvh}.bar{height:6dvh}.page:has(#demoLevels:not([hidden])) .muted{display:none}}
+@media(min-width:760px){.welcome{min-height:min(795px,calc(100dvh - 110px))}}
+.level-buttons button.selected{background:var(--wine);color:white}
+.bar .seg:nth-child(1){--tone:#f2abb4;--phase:-0s}
+.bar .seg:nth-child(2){--tone:#f7bf98;--phase:-1s}
+.bar .seg:nth-child(3){--tone:#f6db8d;--phase:-2s}
+.bar .seg:nth-child(4){--tone:#acdfbc;--phase:-3s}
+.bar .seg:nth-child(5){--tone:#a6dfe5;--phase:-4s}
+.bar .seg:nth-child(6){--tone:#a7c6ee;--phase:-5s}
+.bar .seg:nth-child(7){--tone:#cfb7ec;--phase:-6s}
+ 
+.memo{text-align:center;border-radius:30px;overflow:hidden;background:white;box-shadow:0 10px 36px #86345412}
+.sky{background:linear-gradient(#f3e6cf,#ffe4bc);padding-top:clamp(12px,3dvh,34px);color:#624437;font-weight:650;letter-spacing:.09em}
+.sky h2{margin:4px 0 0;font-size:clamp(21px,6.2vw,29px);letter-spacing:0}
+.sky svg{display:block;width:100%;height:clamp(65px,15dvh,154px)}
+.prompt{padding:1.6dvh 5% 3dvh}
+#qcount{color:var(--wine);font-weight:700;font-size:16px;letter-spacing:.06em}
+#question{font-size:clamp(20px,5.7vw,26px);font-weight:650;line-height:1.55;min-height:max(4.65em,17dvh);display:grid;align-content:center;text-wrap:balance;line-break:strict;margin:6px 0}
+.prompt p{color:var(--soft);font-size:16px}
+.turn{display:grid;grid-template-columns:32% 1fr;gap:10px}
+@media(max-height:690px){.sky svg{height:11dvh}.prompt{padding-block:7px 14px}#question{font-size:20px}.sky{padding-top:10px}}
+@media(max-width:350px){#question{font-size:18px}.sky h2{font-size:19px}.turn button,#relisten{font-size:16px}}
+
+body:has([data-page=welcome]:not([hidden])){background:radial-gradient(ellipse at 5% 40%,#ffe1d9,transparent 55%),radial-gradient(ellipse at 100% 58%,#f7cedc,transparent 57%),linear-gradient(#fff6ef,#fff5f2)}
+.welcome{animation:none;justify-content:center;gap:0;min-height:min(890px,calc(100dvh - 86px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+.welcome .logo{font-size:clamp(39px,6.8dvh,61px);gap:10px;letter-spacing:-.05em}
+.welcome h1{font-size:clamp(15px,4.35vw,21px);letter-spacing:.04em;font-weight:600;color:#734357;margin:1.7dvh 0 3dvh}
+.disc{width:min(88%,43dvh);aspect-ratio:1;position:relative;display:grid;place-items:center;isolation:isolate;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 5px,#fff9 6px 7px),linear-gradient(135deg,#fff9,#ffffff29);box-shadow:0 14px 40px #9e345315,inset 0 0 0 1px #fffc}
+.disc .elderly-scene{width:81%;aspect-ratio:1;position:relative;mix-blend-mode:normal}
+.disc .elderly-art{position:absolute;width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 0 5px #fff9}
+.disc .elderly-scene:after{content:"";position:absolute;inset:38% 40% 42%;background:radial-gradient(circle,#fffbd9 0%,transparent 68%);border-radius:100%}
+.orbit{position:absolute;inset:0;border-radius:50%}
+.orbit i{display:grid;place-items:center;position:absolute;background:#fff9f4;width:14%;aspect-ratio:1;border-radius:50%;box-shadow:0 4px 13px #a4456521;color:#ad506c;font: bold 24px Georgia}
+.orbit i:first-child{left:2%;top:15%}.orbit i:nth-child(2){right:-3%;top:25%;color:#cf7451}.orbit i:last-child{bottom:-2%;left:22%}
+.welcome p{margin:3.6dvh 0 2.8dvh;font-size:clamp(16px,4.4vw,20px);line-height:1.65;color:#644653}
+#begin{width:85%;border-radius:99px;position:relative;min-height:clamp(50px,8dvh,68px);box-shadow:0 10px 22px #95254530;letter-spacing:.1em}
+#begin span{position:absolute;right:8%;font-weight:400}
+@media(prefers-reduced-motion:no-preference){
+.welcome .logo,.welcome h1,.disc,.welcome p,#begin{animation:bloom .65s ease-out backwards}
+.welcome h1{animation-delay:.08s}.disc{animation-delay:.15s}.welcome p{animation-delay:.23s}#begin{animation-delay:.28s}
+.welcome .logo b{animation:beat 1.6s ease-in-out infinite alternate}
+.welcome .logo b:nth-child(even){animation-delay:-1.4s}
+.orbit{animation:sway 7s ease-in-out infinite alternate}
+.orbit i{animation:rise 3s ease-in-out infinite alternate}.orbit i:nth-child(2){animation-delay:-2s}
+.disc .elderly-scene:after{animation:shine 2.3s ease-in-out infinite alternate}
+@keyframes bloom{from{opacity:0;transform:translateY(12px) scale(.96)}}
+@keyframes beat{to{transform:scaleY(.55)}}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(9deg)}}
+@keyframes rise{to{transform:translateY(-7px)}}
+@keyframes shine{from{opacity:.12;transform:scale(.5)}to{opacity:.62;transform:scale(1.1)}}
+}
+
+body:has([data-page=welcome]:not([hidden])){background:#f9f3e7}
+.welcome .logo,.welcome h1,.welcome p{color:#594539}
+.welcome .logo b:nth-child(3){background:#bb7768}
+.welcome .disc{width:min(111%,45dvh);box-shadow:none;background:none}
+.disc .elderly-scene{width:100%;mask-image:linear-gradient(transparent,#000 10%,#000 84%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 84%,transparent)}
+.disc .elderly-art{border-radius:0;box-shadow:none;left:0}
+.orbit{z-index:1;pointer-events:none}
+.orbit i{background:none;box-shadow:none;color:#b46d63;font:22px Georgia}
+.orbit i:first-child{left:15%;top:23%}.orbit i:nth-child(2){right:13%;top:30%;color:#838858}.orbit i:last-child{display:none}
+.welcome h1{margin-bottom:1dvh}.welcome p{margin-top:1dvh}
+#begin{background:#805247;box-shadow:0 6px 15px #75482e1c}
+.logo{color:#594539}.song-icon{color:#805247}.song-check{border-color:#ad9985}.meter,.memo,#folkSongs{box-shadow:0 8px 24px #6746270e}.logo svg{height:.9em;width:auto;display:block}.logo i{color:#8a9579;gap:.045em}.logo b{width:.105em}.logo b:nth-child(3){background:#c7826d}.welcome .logo{font-size:clamp(39px,6.3dvh,55px);gap:.18em}.logo{gap:.18em}
+.logo svg{height:1.14em}
+.welcome .logo svg{height:1.36em}
+.welcome .logo{font-size:clamp(44px,7.1dvh,64px)}
+.welcome h1{font-size:clamp(16px,4.65vw,22px);margin-top:1.3dvh;letter-spacing:.02em}
+.welcome p{font-size:clamp(16px,4.65vw,21px)}
+.melody{position:absolute;width:100%;height:100%;inset:0;z-index:2;pointer-events:none}
+#begin{background:#914c3f}
+@media(prefers-reduced-motion:no-preference){
+.drift{animation:hum 3.2s ease-in-out infinite alternate}
+.sparkNote{animation:lift 4.6s ease-out infinite}
+@keyframes hum{to{transform:translateY(-11px)}}
+@keyframes lift{0%{opacity:0;transform:translate(0,10px)}15%{opacity:1}65%{opacity:.8;transform:translate(-27px,-68px)}90%,100%{opacity:0;transform:translate(4px,-110px)}}
+}
+@media(prefers-reduced-motion:reduce){.sparkNote{display:none}}
+.sky svg#scene{width:100%;margin:auto}.sky{background:linear-gradient(#fcf3e3 25%,var(--horizon,#f8deb9) 65%)}.sky h2{margin-bottom:0}.lamp{width:100%}@media(prefers-reduced-motion:no-preference){.glow{animation:glowLamp 2.8s ease-in-out infinite alternate}@keyframes glowLamp{from{opacity:.38}to{opacity:1}}}
+.welcome{position:relative;min-height:calc(100dvh - 84px - env(safe-area-inset-top) - env(safe-area-inset-bottom));justify-content:flex-end;padding-bottom:2dvh;isolation:isolate}
+.welcome:before{content:"";position:absolute;inset:8% -4% 10%;background:radial-gradient(ellipse,#ffebcb88,transparent 68%);z-index:-1}
+.welcome .logo,.welcome h1,.welcome p,#begin{animation:none}
+.welcome .logo{position:absolute;top:48%;transform:translateY(-50%);width:80%;max-width:345px}
+.welcome .logo svg{width:100%;height:auto}
+.welcome h1{position:absolute;top:calc(48% + min(13vw,6.6dvh));margin:0;font-size:clamp(15px,4.55vw,21px)}
+.welcome p{margin:0 0 2.6dvh}
+.air{position:absolute;pointer-events:none;transform:translate(-50%,-50%) rotate(var(--tilt));overflow:visible}
+@media(prefers-reduced-motion:no-preference){.air{animation:waft 6s ease-in-out infinite}}
+@keyframes waft{0%,100%{transform:translate(-50%,-50%) rotate(var(--tilt))}50%{transform:translate(-38%,calc(-50% - 14px)) rotate(calc(var(--tilt) + 12deg))}}
+@media(max-height:660px){.welcome{padding-bottom:0}.welcome .logo{top:46%}.welcome h1{top:57%}.welcome p{margin-bottom:1.5dvh}}
+
+.welcome .logo{top:40%}.welcome h1{top:calc(40% + min(13vw,6.6dvh))}
+@media(max-height:690px){.welcome .logo{top:30%}.welcome h1{top:41%}}
+#how{background:none;border:none;box-shadow:none;color:#754f41;font-size:17px;min-height:46px;padding:6px;margin:4px auto 0;text-decoration:underline;text-underline-offset:5px}
+#helpSteps{margin:auto;border:none;border-radius:28px;background:#fffbf3;color:#594539;width:min(92vw,430px);max-height:92dvh;padding:22px 18px;overflow:auto}
+#helpSteps::backdrop{background:#38251766;backdrop-filter:blur(4px)}
+#helpSteps h2{text-align:center;font-size:23px;margin:0 0 10px}
+#helpSteps article{display:grid;grid-template-columns:21% 1fr;align-items:center;gap:12px;padding:16px 0;border-top:1px solid #eadfce;font-size:16px;line-height:1.6;text-align:left}
+#helpSteps strong{display:block;font-size:18px;margin-bottom:4px}
+#helpSteps svg{width:100%}#helpSteps button{width:100%}
+.meter #bar{margin-bottom:0}
+#farewell{min-height:calc(100dvh - 42px - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;text-align:center;align-items:center;justify-content:space-evenly;color:#584136}
+#farewell .logo svg{width:115px;height:auto}
+#farewell h2{font-size:clamp(20px,5.7vw,28px);line-height:1.65;margin:0}
+#farewell p{font-size:clamp(16px,4.5vw,21px);line-height:1.85;margin:3dvh 0 0;white-space:pre-line;color:#705348}
+#farewell .actions{width:100%}
+.chime{position:relative;isolation:isolate;width:min(47vw,24dvh);aspect-ratio:1;display:grid;place-items:center;font-size:clamp(42px,9dvh,80px);color:#965f4e}
+.chime:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#efb3bb,#fac29b,#f9e093,#aaddbd,#a5dfe6,#afbdef,#dcbdeb,#efb3bb);filter:blur(13px);opacity:.75;z-index:-2}
+.chime:after{content:"";position:absolute;inset:15%;background:#fffbef;border-radius:50%;filter:blur(8px);z-index:-1}
+.chime i{--tilt:12deg;position:absolute;font:normal 26px serif;left:-12%;top:20%;color:#957947}
+.chime i:last-child{left:auto;right:-10%;top:60%;color:#738363;animation-delay:-2s}
+@media(prefers-reduced-motion:no-preference){.chime:before{animation:glowOut 5s ease-in-out infinite alternate}.chime i{animation:waft 5s infinite ease-in-out}}
+@keyframes glowOut{from{transform:scale(.88);opacity:.56}to{transform:scale(1.14) rotate(55deg);opacity:.86}}
+</style><style>
+.memo .sky{padding:clamp(9px,2.5dvh,23px) 0 0;background:linear-gradient(#fffaf1 0%,#fff7e9 40%,var(--horizon) 83%)}
+.memo .sky>div{display:flex;align-items:center;justify-content:center;gap:13px;color:#825746;font-size:15px;line-height:1.5;font-weight:600;letter-spacing:.14em}
+.memo .sky>div:before,.memo .sky>div:after{content:"";width:32px;height:1px;background:#cda88c}
+.memo #memorySong{font-size:clamp(21px,6.6vw,29px);font-weight:700;letter-spacing:.055em;color:#48372d;line-height:1.4;margin:5px 0 3px}
+.memo .sky #scene{height:clamp(74px,15dvh,29vw);margin:0 auto -1px}
+@media(max-height:620px){.memo #memorySong{font-size:20px;margin:2px 0}.memo .sky{padding-top:8px}.memo .sky #scene{height:12dvh}}
+</style></head><body><main>
+
+<section class="page" data-page="welcome"><div class="panel welcome"><span class="logo" role="img" aria-label="リメロ"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-40 -935 3580 1120" fill="#584136"><title>re:melo</title><path transform="translate(0 0) scale(1 -1)" d="M178 423 188 303 184 320Q201 358 232.5 385.0Q264 412 297.5 427.0Q331 442 352 442L347 330Q299 334 263.5 313.0Q228 292 208.0 256.5Q188 221 188 182V0H77V423Z"/><path transform="translate(390 0) scale(1 -1)" d="M279 -11Q204 -11 151.0 18.0Q98 47 70.0 98.0Q42 149 42 215Q42 278 74.0 329.5Q106 381 160.5 411.5Q215 442 281 442Q368 442 424.5 391.5Q481 341 500 249L159 134L133 197L400 292L376 279Q366 309 341.0 331.5Q316 354 272 354Q237 354 210.0 337.0Q183 320 167.5 290.5Q152 261 152 221Q152 179 169.0 148.5Q186 118 215.0 101.5Q244 85 281 85Q307 85 330.5 94.0Q354 103 376 118L427 35Q394 14 354.5 1.5Q315 -11 279 -11Z"/><path transform="translate(1101 0) scale(1 -1)" d="M178 423 187 337 184 344Q208 390 249.5 416.0Q291 442 346 442Q381 442 408.0 431.0Q435 420 453.5 400.0Q472 380 477 350L472 348Q498 391 539.0 416.5Q580 442 626 442Q688 442 725.0 406.5Q762 371 763 315V0H652V272Q651 302 639.0 322.5Q627 343 594 345Q558 345 531.5 322.5Q505 300 491.0 264.5Q477 229 476 190V0H364V272Q363 302 350.0 322.5Q337 343 304 345Q269 345 243.0 322.5Q217 300 203.0 264.5Q189 229 189 190V0H77V423Z"/><path transform="translate(1941 0) scale(1 -1)" d="M279 -11Q204 -11 151.0 18.0Q98 47 70.0 98.0Q42 149 42 215Q42 278 74.0 329.5Q106 381 160.5 411.5Q215 442 281 442Q368 442 424.5 391.5Q481 341 500 249L159 134L133 197L400 292L376 279Q366 309 341.0 331.5Q316 354 272 354Q237 354 210.0 337.0Q183 320 167.5 290.5Q152 261 152 221Q152 179 169.0 148.5Q186 118 215.0 101.5Q244 85 281 85Q307 85 330.5 94.0Q354 103 376 118L427 35Q394 14 354.5 1.5Q315 -11 279 -11Z"/><path transform="translate(2474 0) scale(1 -1)" d="M77 780H189V0H77Z"/><circle cx="1009" cy="-339" r="60" fill="#748260"/><circle cx="1009" cy="-60" r="60" fill="#b96652"/><g fill="#b96652"><path transform="translate(2740 0) scale(1 -1)" d="M42 216Q42 280 72.5 331.5Q103 383 157.0 412.5Q211 442 280 442Q351 442 403.5 412.5Q456 383 484.5 331.5Q513 280 513 216Q513 152 484.5 100.5Q456 49 403.0 19.0Q350 -11 279 -11Q210 -11 156.5 16.5Q103 44 72.5 95.0Q42 146 42 216ZM155 215Q155 178 171.0 147.5Q187 117 215.0 99.0Q243 81 277 81Q314 81 341.5 99.0Q369 117 384.5 147.5Q400 178 400 215Q400 253 384.5 283.5Q369 314 341.5 332.0Q314 350 277 350Q242 350 214.5 331.5Q187 313 171.0 283.0Q155 253 155 215Z"/></g><path d="M3201 -220V-729" stroke="#b96652" stroke-width="104" stroke-linecap="round" fill="none"/><path d="M3201 -729C3245 -580 3460 -615 3395 -418" stroke="#b96652" stroke-width="80" stroke-linecap="round" fill="none"/></svg></span><h1>ふれあって、思い出を奏でよう。</h1><svg aria-hidden="true" class="air" viewBox="0 0 40 44" style="left:13%;top:29%;width:27px;color:#8b936c;--tilt:-21deg;animation-delay:-0.0s;animation-duration:5.0s" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 33V5Q15 10 22 12T28 23"/><ellipse cx="8" cy="34" rx="7" ry="5"/></svg><svg aria-hidden="true" class="air" viewBox="0 0 40 44" style="left:42%;top:15%;width:19px;color:#cd9851;--tilt:12deg;animation-delay:-1.3s;animation-duration:5.6s" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 33V5Q15 10 22 12T28 23"/><ellipse cx="8" cy="34" rx="7" ry="5"/></svg><svg aria-hidden="true" class="air" viewBox="0 0 40 44" style="left:81%;top:23%;width:34px;color:#c77961;--tilt:17deg;animation-delay:-2.6s;animation-duration:6.2s" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 33V7L34 3V28M15 13L34 9"/><ellipse cx="27" cy="29" rx="7" ry="5"/><ellipse cx="8" cy="34" rx="7" ry="5"/></svg><svg aria-hidden="true" class="air" viewBox="0 0 40 44" style="left:87%;top:71%;width:20px;color:#8b936c;--tilt:16deg;animation-delay:-3.9000000000000004s;animation-duration:6.8s" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 33V5Q15 10 22 12T28 23"/><ellipse cx="8" cy="34" rx="7" ry="5"/></svg><svg aria-hidden="true" class="air" viewBox="0 0 40 44" style="left:11%;top:73%;width:22px;color:#ce9164;--tilt:-12deg;animation-delay:-5.2s;animation-duration:7.4s" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 33V5Q15 10 22 12T28 23"/><ellipse cx="8" cy="34" rx="7" ry="5"/></svg><p>ふれあうことから始まる、<br>音楽とおしゃべりの時間。</p><button class="primary" id="begin">はじめる<span aria-hidden="true">→</span></button><button id="how" aria-haspopup="dialog">はじめての方へ</button></div><div aria-hidden="true" class="petals">✿ ✿ ✿</div></section>
+<section class="page" data-page="choose" hidden=""><header><button class="back" id="backWelcome">ホーム</button><span class="logo" role="img" aria-label="リメロ"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-40 -935 3580 1120" fill="#584136"><title>re:melo</title><path transform="translate(0 0) scale(1 -1)" d="M178 423 188 303 184 320Q201 358 232.5 385.0Q264 412 297.5 427.0Q331 442 352 442L347 330Q299 334 263.5 313.0Q228 292 208.0 256.5Q188 221 188 182V0H77V423Z"/><path transform="translate(390 0) scale(1 -1)" d="M279 -11Q204 -11 151.0 18.0Q98 47 70.0 98.0Q42 149 42 215Q42 278 74.0 329.5Q106 381 160.5 411.5Q215 442 281 442Q368 442 424.5 391.5Q481 341 500 249L159 134L133 197L400 292L376 279Q366 309 341.0 331.5Q316 354 272 354Q237 354 210.0 337.0Q183 320 167.5 290.5Q152 261 152 221Q152 179 169.0 148.5Q186 118 215.0 101.5Q244 85 281 85Q307 85 330.5 94.0Q354 103 376 118L427 35Q394 14 354.5 1.5Q315 -11 279 -11Z"/><path transform="translate(1101 0) scale(1 -1)" d="M178 423 187 337 184 344Q208 390 249.5 416.0Q291 442 346 442Q381 442 408.0 431.0Q435 420 453.5 400.0Q472 380 477 350L472 348Q498 391 539.0 416.5Q580 442 626 442Q688 442 725.0 406.5Q762 371 763 315V0H652V272Q651 302 639.0 322.5Q627 343 594 345Q558 345 531.5 322.5Q505 300 491.0 264.5Q477 229 476 190V0H364V272Q363 302 350.0 322.5Q337 343 304 345Q269 345 243.0 322.5Q217 300 203.0 264.5Q189 229 189 190V0H77V423Z"/><path transform="translate(1941 0) scale(1 -1)" d="M279 -11Q204 -11 151.0 18.0Q98 47 70.0 98.0Q42 149 42 215Q42 278 74.0 329.5Q106 381 160.5 411.5Q215 442 281 442Q368 442 424.5 391.5Q481 341 500 249L159 134L133 197L400 292L376 279Q366 309 341.0 331.5Q316 354 272 354Q237 354 210.0 337.0Q183 320 167.5 290.5Q152 261 152 221Q152 179 169.0 148.5Q186 118 215.0 101.5Q244 85 281 85Q307 85 330.5 94.0Q354 103 376 118L427 35Q394 14 354.5 1.5Q315 -11 279 -11Z"/><path transform="translate(2474 0) scale(1 -1)" d="M77 780H189V0H77Z"/><circle cx="1009" cy="-339" r="60" fill="#748260"/><circle cx="1009" cy="-60" r="60" fill="#b96652"/><g fill="#b96652"><path transform="translate(2740 0) scale(1 -1)" d="M42 216Q42 280 72.5 331.5Q103 383 157.0 412.5Q211 442 280 442Q351 442 403.5 412.5Q456 383 484.5 331.5Q513 280 513 216Q513 152 484.5 100.5Q456 49 403.0 19.0Q350 -11 279 -11Q210 -11 156.5 16.5Q103 44 72.5 95.0Q42 146 42 216ZM155 215Q155 178 171.0 147.5Q187 117 215.0 99.0Q243 81 277 81Q314 81 341.5 99.0Q369 117 384.5 147.5Q400 178 400 215Q400 253 384.5 283.5Q369 314 341.5 332.0Q314 350 277 350Q242 350 214.5 331.5Q187 313 171.0 283.0Q155 253 155 215Z"/></g><path d="M3201 -220V-729" stroke="#b96652" stroke-width="104" stroke-linecap="round" fill="none"/><path d="M3201 -729C3245 -580 3460 -615 3395 -418" stroke="#b96652" stroke-width="80" stroke-linecap="round" fill="none"/></svg></span></header><div class="panel"><div class="step-title">STEP 1 / 4 · 曲を選ぶ</div><h2>今日はどう楽しむ？</h2>
+<div id="modes" class="genre-pick">
+<button class="genre-card" id="guess"><svg viewBox="0 0 180 100" aria-hidden="true"><path fill="#e4ad61" d="M21 23l3 9 8 3-8 3-3 9-3-9-8-3 8-3zM156 64l3 8 7 3-7 3-3 8-3-8-7-3 7-3z"/><circle cx="77" cy="49" r="40" fill="#b57765"/><g stroke="#e7b7a4" fill="none"><circle cx="77" cy="49" r="34"/><circle cx="77" cy="49" r="29"/></g><circle cx="77" cy="49" r="18" fill="#ffe0b3"/><circle cx="77" cy="49" r="5" fill="#fff"/><path d="M110 64V29l31-6v33" stroke="#805247" stroke-width="6" fill="none"/><path d="M110 30l31-7" stroke="#805247" stroke-width="11"/><g fill="#805247"><ellipse cx="102" cy="65" rx="11" ry="8"/><ellipse cx="133" cy="57" rx="11" ry="8"/></g></svg><strong>曲あて</strong><small>好きな曲をいくつか選んで<br>流れる曲を当てよう</small></button>
+<button class="genre-card" id="known"><svg viewBox="0 0 180 100" aria-hidden="true"><path fill="#e4ad61" d="M21 23l3 9 8 3-8 3-3 9-3-9-8-3 8-3zM156 64l3 8 7 3-7 3-3 8-3-8-7-3 7-3z"/><g transform="rotate(-8 90 50)"><rect x="40" y="10" width="98" height="81" rx="6" fill="#fff" stroke="#c8cfb6" stroke-width="2"/><rect x="48" y="17" width="82" height="58" rx="3" fill="#e4e8d6"/><circle cx="104" cy="34" r="11" fill="#ffda91"/><path d="M48 51Q70 30 104 64L130 60V75H48" fill="#a3af8b"/><path d="M48 75Q105 44 130 49V75" fill="#889575"/><path d="M91 68v-18l12-9 12 9v18" fill="#fff6dc"/><path d="M86 51l17-14 17 14" fill="#ce8274"/></g><path d="M131 54C113 38 97 61 131 82C165 61 149 38 131 54" fill="#d59883"/></svg><strong>思い出</strong><small>好きな１曲を選んで<br>一緒に奏でよう</small></button></div>
+<button class="back" id="again" hidden>遊び方に戻る</button>
+<p class="muted" id="guide" role="status"></p><div hidden id="genrePick"></div>
+<div hidden="" id="genreSongs"><button class="back genre-back" id="backGenres" type="button">← ジャンルを選び直す</button><div class="category-title" id="genreHeading"></div><div hidden="" id="folkSongs"><button class="song" data-song="furusato"><span aria-hidden="true" class="song-icon"></span><span class="song-info"><strong>ふるさと<span class="song-duration">約36秒</span></strong><small>日本の懐かしい唱歌</small></span><span aria-hidden="true" class="song-check">✓</span></button>
+<button class="song" data-song="harugakita"><span aria-hidden="true" class="song-icon"></span><span class="song-info"><strong>春が来た<span class="song-duration">約36秒</span></strong><small>春を感じる懐かしい唱歌</small></span><span aria-hidden="true" class="song-check">✓</span></button>
+<button class="song" data-song="momiji"><span aria-hidden="true" class="song-icon"></span><span class="song-info"><strong>紅葉（もみじ）<span class="song-duration">約42秒</span></strong><small>秋の風景を思い出す懐かしい唱歌</small></span><span aria-hidden="true" class="song-check">✓</span></button>
+<button class="song" data-song="tanabata"><span aria-hidden="true" class="song-icon"></span><span class="song-info"><strong>たなばたさま<span class="song-duration">約20秒</span></strong><small>夏の夜空と七夕を思い出す唱歌</small></span><span aria-hidden="true" class="song-check">✓</span></button>
+<button class="song" data-song="kirakira"><span aria-hidden="true" class="song-icon"></span><span class="song-info"><strong>きらきら星<span class="song-duration">約27秒</span></strong><small>夏の夜空を思い出す童謡</small></span><span aria-hidden="true" class="song-check">✓</span></button>
+<button class="song" data-song="gondola"><span aria-hidden="true" class="song-icon"></span><span class="song-info"><strong>ゴンドラの唄<span class="song-duration">約39秒</span></strong><small>恋を歌う懐かしい曲</small></span><span aria-hidden="true" class="song-check">✓</span></button>
+<button class="song" data-song="yuki"><span aria-hidden="true" class="song-icon"></span><span class="song-info"><strong>雪（ゆきやこんこ）<span class="song-duration">約21秒</span></strong><small>冬の景色を思い出す懐かしい唱歌</small></span><span aria-hidden="true" class="song-check">✓</span></button>
+</div>
+</div><button class="primary" id="draw" hidden></button><p aria-live="polite" class="muted" id="loading"></p></div></section>
+<section class="page" data-page="connect" hidden=""><header><button class="back" id="backChoose">曲を選び直す</button><span class="logo" role="img" aria-label="リメロ"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-40 -935 3580 1120" fill="#584136"><title>re:melo</title><path transform="translate(0 0) scale(1 -1)" d="M178 423 188 303 184 320Q201 358 232.5 385.0Q264 412 297.5 427.0Q331 442 352 442L347 330Q299 334 263.5 313.0Q228 292 208.0 256.5Q188 221 188 182V0H77V423Z"/><path transform="translate(390 0) scale(1 -1)" d="M279 -11Q204 -11 151.0 18.0Q98 47 70.0 98.0Q42 149 42 215Q42 278 74.0 329.5Q106 381 160.5 411.5Q215 442 281 442Q368 442 424.5 391.5Q481 341 500 249L159 134L133 197L400 292L376 279Q366 309 341.0 331.5Q316 354 272 354Q237 354 210.0 337.0Q183 320 167.5 290.5Q152 261 152 221Q152 179 169.0 148.5Q186 118 215.0 101.5Q244 85 281 85Q307 85 330.5 94.0Q354 103 376 118L427 35Q394 14 354.5 1.5Q315 -11 279 -11Z"/><path transform="translate(1101 0) scale(1 -1)" d="M178 423 187 337 184 344Q208 390 249.5 416.0Q291 442 346 442Q381 442 408.0 431.0Q435 420 453.5 400.0Q472 380 477 350L472 348Q498 391 539.0 416.5Q580 442 626 442Q688 442 725.0 406.5Q762 371 763 315V0H652V272Q651 302 639.0 322.5Q627 343 594 345Q558 345 531.5 322.5Q505 300 491.0 264.5Q477 229 476 190V0H364V272Q363 302 350.0 322.5Q337 343 304 345Q269 345 243.0 322.5Q217 300 203.0 264.5Q189 229 189 190V0H77V423Z"/><path transform="translate(1941 0) scale(1 -1)" d="M279 -11Q204 -11 151.0 18.0Q98 47 70.0 98.0Q42 149 42 215Q42 278 74.0 329.5Q106 381 160.5 411.5Q215 442 281 442Q368 442 424.5 391.5Q481 341 500 249L159 134L133 197L400 292L376 279Q366 309 341.0 331.5Q316 354 272 354Q237 354 210.0 337.0Q183 320 167.5 290.5Q152 261 152 221Q152 179 169.0 148.5Q186 118 215.0 101.5Q244 85 281 85Q307 85 330.5 94.0Q354 103 376 118L427 35Q394 14 354.5 1.5Q315 -11 279 -11Z"/><path transform="translate(2474 0) scale(1 -1)" d="M77 780H189V0H77Z"/><circle cx="1009" cy="-339" r="60" fill="#748260"/><circle cx="1009" cy="-60" r="60" fill="#b96652"/><g fill="#b96652"><path transform="translate(2740 0) scale(1 -1)" d="M42 216Q42 280 72.5 331.5Q103 383 157.0 412.5Q211 442 280 442Q351 442 403.5 412.5Q456 383 484.5 331.5Q513 280 513 216Q513 152 484.5 100.5Q456 49 403.0 19.0Q350 -11 279 -11Q210 -11 156.5 16.5Q103 44 72.5 95.0Q42 146 42 216ZM155 215Q155 178 171.0 147.5Q187 117 215.0 99.0Q243 81 277 81Q314 81 341.5 99.0Q369 117 384.5 147.5Q400 178 400 215Q400 253 384.5 283.5Q369 314 341.5 332.0Q314 350 277 350Q242 350 214.5 331.5Q187 313 171.0 283.0Q155 253 155 215Z"/></g><path d="M3201 -220V-729" stroke="#b96652" stroke-width="104" stroke-linecap="round" fill="none"/><path d="M3201 -729C3245 -580 3460 -615 3395 -418" stroke="#b96652" stroke-width="80" stroke-linecap="round" fill="none"/></svg></span></header><div class="panel"><div class="step-title">STEP 2 / 4 · 機器を接続</div><h2>機器を接続しましょう</h2><p class="connect-instructions">TouchMeを端末につないで、<br/>下のボタンで接続してください。</p>
+<button class="primary" id="connect">TouchMeを接続する</button><div class="status" id="status" role="status">○ 未接続｜「TouchMeを接続する」を押してください。</div>
+<button class="primary" id="continueTouch" type="button" disabled>演奏画面へ進む　→</button>
+<button class="secondary full" id="demoTouch" type="button">TouchMeなしで音を試す　→</button><p class="small" id="connectHint" style="text-align:center">LEDを使う場合はここで接続してください。LEDなしでも進めます。</p><details><summary>接続ログを表示</summary><div id="log"></div></details></div></section>
+<section class="page" data-page="touch" hidden=""><header><button class="back" id="backConnect">機器の接続</button><span class="logo" role="img" aria-label="リメロ"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-40 -935 3580 1120" fill="#584136"><title>re:melo</title><path transform="translate(0 0) scale(1 -1)" d="M178 423 188 303 184 320Q201 358 232.5 385.0Q264 412 297.5 427.0Q331 442 352 442L347 330Q299 334 263.5 313.0Q228 292 208.0 256.5Q188 221 188 182V0H77V423Z"/><path transform="translate(390 0) scale(1 -1)" d="M279 -11Q204 -11 151.0 18.0Q98 47 70.0 98.0Q42 149 42 215Q42 278 74.0 329.5Q106 381 160.5 411.5Q215 442 281 442Q368 442 424.5 391.5Q481 341 500 249L159 134L133 197L400 292L376 279Q366 309 341.0 331.5Q316 354 272 354Q237 354 210.0 337.0Q183 320 167.5 290.5Q152 261 152 221Q152 179 169.0 148.5Q186 118 215.0 101.5Q244 85 281 85Q307 85 330.5 94.0Q354 103 376 118L427 35Q394 14 354.5 1.5Q315 -11 279 -11Z"/><path transform="translate(1101 0) scale(1 -1)" d="M178 423 187 337 184 344Q208 390 249.5 416.0Q291 442 346 442Q381 442 408.0 431.0Q435 420 453.5 400.0Q472 380 477 350L472 348Q498 391 539.0 416.5Q580 442 626 442Q688 442 725.0 406.5Q762 371 763 315V0H652V272Q651 302 639.0 322.5Q627 343 594 345Q558 345 531.5 322.5Q505 300 491.0 264.5Q477 229 476 190V0H364V272Q363 302 350.0 322.5Q337 343 304 345Q269 345 243.0 322.5Q217 300 203.0 264.5Q189 229 189 190V0H77V423Z"/><path transform="translate(1941 0) scale(1 -1)" d="M279 -11Q204 -11 151.0 18.0Q98 47 70.0 98.0Q42 149 42 215Q42 278 74.0 329.5Q106 381 160.5 411.5Q215 442 281 442Q368 442 424.5 391.5Q481 341 500 249L159 134L133 197L400 292L376 279Q366 309 341.0 331.5Q316 354 272 354Q237 354 210.0 337.0Q183 320 167.5 290.5Q152 261 152 221Q152 179 169.0 148.5Q186 118 215.0 101.5Q244 85 281 85Q307 85 330.5 94.0Q354 103 376 118L427 35Q394 14 354.5 1.5Q315 -11 279 -11Z"/><path transform="translate(2474 0) scale(1 -1)" d="M77 780H189V0H77Z"/><circle cx="1009" cy="-339" r="60" fill="#748260"/><circle cx="1009" cy="-60" r="60" fill="#b96652"/><g fill="#b96652"><path transform="translate(2740 0) scale(1 -1)" d="M42 216Q42 280 72.5 331.5Q103 383 157.0 412.5Q211 442 280 442Q351 442 403.5 412.5Q456 383 484.5 331.5Q513 280 513 216Q513 152 484.5 100.5Q456 49 403.0 19.0Q350 -11 279 -11Q210 -11 156.5 16.5Q103 44 72.5 95.0Q42 146 42 216ZM155 215Q155 178 171.0 147.5Q187 117 215.0 99.0Q243 81 277 81Q314 81 341.5 99.0Q369 117 384.5 147.5Q400 178 400 215Q400 253 384.5 283.5Q369 314 341.5 332.0Q314 350 277 350Q242 350 214.5 331.5Q187 313 171.0 283.0Q155 253 155 215Z"/></g><path d="M3201 -220V-729" stroke="#b96652" stroke-width="104" stroke-linecap="round" fill="none"/><path d="M3201 -729C3245 -580 3460 -615 3395 -418" stroke="#b96652" stroke-width="80" stroke-linecap="round" fill="none"/></svg></span></header><div class="panel"><div class="step-title">STEP 3 / 4 · ふれあって奏でる</div><h2>ふれあって音楽を奏でよう</h2><p class="muted">手や腕、肩などにふれると音楽が流れます。</p>
+<div class="category-title" id="answer" aria-live="polite"></div><button class="back" id="reveal">曲名を見る</button><div class="mini-label">ふれあいの変化</div><div class="meter"><div class="big" id="cc">音楽の変化：待機中</div><div aria-label="7段階の音楽の変化" class="bar" id="bar"></div></div><div class="demo-levels" hidden="" id="demoLevels"><p class="small">音楽の変化を7段階で試せます</p><div aria-label="音楽の変化の段階" class="level-buttons"><button data-level="1" type="button">1</button><button data-level="2" type="button">2</button><button data-level="3" type="button">3</button><button data-level="4" type="button">4</button><button data-level="5" type="button">5</button><button data-level="6" type="button">6</button><button data-level="7" type="button">7</button></div></div><p aria-live="polite" class="small" id="playstate">音源未準備</p>
+<div class="row"><button class="secondary" id="test">▶ 音のテスト</button><button class="secondary" id="stop">■ 停止</button></div><div class="tip">🌷 ふれあいをやめると一時停止。もう一度ふれると、続きから流れます。</div><button class="primary" id="goMemories">思い出を話す　→</button><button class="nav-action" id="changeSongTouch" type="button">曲を選び直す</button></div></section>
+<section class="page" data-page="memories" hidden=""><header><button class="back" id="backTouch">演奏に戻る</button><span class="logo" role="img" aria-label="リメロ"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-40 -935 3580 1120" fill="#584136"><title>re:melo</title><path transform="translate(0 0) scale(1 -1)" d="M178 423 188 303 184 320Q201 358 232.5 385.0Q264 412 297.5 427.0Q331 442 352 442L347 330Q299 334 263.5 313.0Q228 292 208.0 256.5Q188 221 188 182V0H77V423Z"/><path transform="translate(390 0) scale(1 -1)" d="M279 -11Q204 -11 151.0 18.0Q98 47 70.0 98.0Q42 149 42 215Q42 278 74.0 329.5Q106 381 160.5 411.5Q215 442 281 442Q368 442 424.5 391.5Q481 341 500 249L159 134L133 197L400 292L376 279Q366 309 341.0 331.5Q316 354 272 354Q237 354 210.0 337.0Q183 320 167.5 290.5Q152 261 152 221Q152 179 169.0 148.5Q186 118 215.0 101.5Q244 85 281 85Q307 85 330.5 94.0Q354 103 376 118L427 35Q394 14 354.5 1.5Q315 -11 279 -11Z"/><path transform="translate(1101 0) scale(1 -1)" d="M178 423 187 337 184 344Q208 390 249.5 416.0Q291 442 346 442Q381 442 408.0 431.0Q435 420 453.5 400.0Q472 380 477 350L472 348Q498 391 539.0 416.5Q580 442 626 442Q688 442 725.0 406.5Q762 371 763 315V0H652V272Q651 302 639.0 322.5Q627 343 594 345Q558 345 531.5 322.5Q505 300 491.0 264.5Q477 229 476 190V0H364V272Q363 302 350.0 322.5Q337 343 304 345Q269 345 243.0 322.5Q217 300 203.0 264.5Q189 229 189 190V0H77V423Z"/><path transform="translate(1941 0) scale(1 -1)" d="M279 -11Q204 -11 151.0 18.0Q98 47 70.0 98.0Q42 149 42 215Q42 278 74.0 329.5Q106 381 160.5 411.5Q215 442 281 442Q368 442 424.5 391.5Q481 341 500 249L159 134L133 197L400 292L376 279Q366 309 341.0 331.5Q316 354 272 354Q237 354 210.0 337.0Q183 320 167.5 290.5Q152 261 152 221Q152 179 169.0 148.5Q186 118 215.0 101.5Q244 85 281 85Q307 85 330.5 94.0Q354 103 376 118L427 35Q394 14 354.5 1.5Q315 -11 279 -11Z"/><path transform="translate(2474 0) scale(1 -1)" d="M77 780H189V0H77Z"/><circle cx="1009" cy="-339" r="60" fill="#748260"/><circle cx="1009" cy="-60" r="60" fill="#b96652"/><g fill="#b96652"><path transform="translate(2740 0) scale(1 -1)" d="M42 216Q42 280 72.5 331.5Q103 383 157.0 412.5Q211 442 280 442Q351 442 403.5 412.5Q456 383 484.5 331.5Q513 280 513 216Q513 152 484.5 100.5Q456 49 403.0 19.0Q350 -11 279 -11Q210 -11 156.5 16.5Q103 44 72.5 95.0Q42 146 42 216ZM155 215Q155 178 171.0 147.5Q187 117 215.0 99.0Q243 81 277 81Q314 81 341.5 99.0Q369 117 384.5 147.5Q400 178 400 215Q400 253 384.5 283.5Q369 314 341.5 332.0Q314 350 277 350Q242 350 214.5 331.5Q187 313 171.0 283.0Q155 253 155 215Z"/></g><path d="M3201 -220V-729" stroke="#b96652" stroke-width="104" stroke-linecap="round" fill="none"/><path d="M3201 -729C3245 -580 3460 -615 3395 -418" stroke="#b96652" stroke-width="80" stroke-linecap="round" fill="none"/></svg></span></header><div class="panel"><div class="memo"><div class="sky"><div>思い出を話す</div><h2 id="memorySong"></h2>
+<svg id="scene" aria-hidden="true" viewBox="0 0 360 115" preserveAspectRatio="none"></svg></div>
+<div class="prompt"><div id="qcount"></div><div id="question" aria-live="polite"></div><p>聴くだけでも大丈夫です。</p></div></div>
+<div class="turn"><button id="prevq" class="secondary">← 前へ</button><button class="primary" id="nextq">次の質問へ →</button></div>
+<button class="secondary" id="relisten">♫　もう一度、音楽を聴く</button><button class="secondary full" id="newSong">曲を選び直す</button></div></section>
+<section class="page" data-page="finish" hidden><div id="farewell"><span class="logo" role="img" aria-label="リメロ"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-40 -935 3580 1120" fill="#584136"><title>re:melo</title><path transform="translate(0 0) scale(1 -1)" d="M178 423 188 303 184 320Q201 358 232.5 385.0Q264 412 297.5 427.0Q331 442 352 442L347 330Q299 334 263.5 313.0Q228 292 208.0 256.5Q188 221 188 182V0H77V423Z"/><path transform="translate(390 0) scale(1 -1)" d="M279 -11Q204 -11 151.0 18.0Q98 47 70.0 98.0Q42 149 42 215Q42 278 74.0 329.5Q106 381 160.5 411.5Q215 442 281 442Q368 442 424.5 391.5Q481 341 500 249L159 134L133 197L400 292L376 279Q366 309 341.0 331.5Q316 354 272 354Q237 354 210.0 337.0Q183 320 167.5 290.5Q152 261 152 221Q152 179 169.0 148.5Q186 118 215.0 101.5Q244 85 281 85Q307 85 330.5 94.0Q354 103 376 118L427 35Q394 14 354.5 1.5Q315 -11 279 -11Z"/><path transform="translate(1101 0) scale(1 -1)" d="M178 423 187 337 184 344Q208 390 249.5 416.0Q291 442 346 442Q381 442 408.0 431.0Q435 420 453.5 400.0Q472 380 477 350L472 348Q498 391 539.0 416.5Q580 442 626 442Q688 442 725.0 406.5Q762 371 763 315V0H652V272Q651 302 639.0 322.5Q627 343 594 345Q558 345 531.5 322.5Q505 300 491.0 264.5Q477 229 476 190V0H364V272Q363 302 350.0 322.5Q337 343 304 345Q269 345 243.0 322.5Q217 300 203.0 264.5Q189 229 189 190V0H77V423Z"/><path transform="translate(1941 0) scale(1 -1)" d="M279 -11Q204 -11 151.0 18.0Q98 47 70.0 98.0Q42 149 42 215Q42 278 74.0 329.5Q106 381 160.5 411.5Q215 442 281 442Q368 442 424.5 391.5Q481 341 500 249L159 134L133 197L400 292L376 279Q366 309 341.0 331.5Q316 354 272 354Q237 354 210.0 337.0Q183 320 167.5 290.5Q152 261 152 221Q152 179 169.0 148.5Q186 118 215.0 101.5Q244 85 281 85Q307 85 330.5 94.0Q354 103 376 118L427 35Q394 14 354.5 1.5Q315 -11 279 -11Z"/><path transform="translate(2474 0) scale(1 -1)" d="M77 780H189V0H77Z"/><circle cx="1009" cy="-339" r="60" fill="#748260"/><circle cx="1009" cy="-60" r="60" fill="#b96652"/><g fill="#b96652"><path transform="translate(2740 0) scale(1 -1)" d="M42 216Q42 280 72.5 331.5Q103 383 157.0 412.5Q211 442 280 442Q351 442 403.5 412.5Q456 383 484.5 331.5Q513 280 513 216Q513 152 484.5 100.5Q456 49 403.0 19.0Q350 -11 279 -11Q210 -11 156.5 16.5Q103 44 72.5 95.0Q42 146 42 216ZM155 215Q155 178 171.0 147.5Q187 117 215.0 99.0Q243 81 277 81Q314 81 341.5 99.0Q369 117 384.5 147.5Q400 178 400 215Q400 253 384.5 283.5Q369 314 341.5 332.0Q314 350 277 350Q242 350 214.5 331.5Q187 313 171.0 283.0Q155 253 155 215Z"/></g><path d="M3201 -220V-729" stroke="#b96652" stroke-width="104" stroke-linecap="round" fill="none"/><path d="M3201 -729C3245 -580 3460 -615 3395 -418" stroke="#b96652" stroke-width="80" stroke-linecap="round" fill="none"/></svg></span><div class="chime" aria-hidden="true"><i>♪</i>♫<i>♪</i></div><div><h2>素敵な時間を<br>ありがとうございました。</h2><p id="parting"></p></div><div class="actions"><button class="primary" id="moreMusic">もう一曲楽しむ</button><button class="secondary" id="returnHome">最初の画面に戻る</button></div></div></section><footer><details class="credits-details"><summary>音源・著作権について</summary>
+<div class="credits-body">このアプリでは、楽曲ごとに音源を加工して使用しています。<br/>各音源の出典・ライセンス情報は公開前に確認し、必要なクレジットをここに追記してください。</div>
+</details></footer></main><script>
+'use strict';
+const SONGS={gondola:{name:'ゴンドラの唄',files:['gondola_ambient.wav', 'gondola_fragments.wav', 'gondola_rhythm.wav', 'gondola_inner.wav', 'gondola_accompaniment.wav', 'gondola_melody.wav', 'gondola_fullness.wav']},kirakira:{name:'きらきら星',files:['kirakira_ambient.wav', 'kirakira_fragments.wav', 'kirakira_rhythm.wav', 'kirakira_inner.wav', 'kirakira_accompaniment.wav', 'kirakira_melody.wav', 'kirakira_fullness.wav']},furusato:{name:'ふるさと',files:['furusato_ambiguous_test.wav','furusato_fragments_test.wav','furusato_melody_test.wav','furusato_soft_rhythm_test.wav','furusato_between4and5_test.wav','furusato_accompaniment_test.wav','furusato_fullness_test.wav']},harugakita:{name:'春が来た',files:['harugakita_ambient.wav','harugakita_fragments.wav','harugakita_rhythm.wav','harugakita_inner.wav','harugakita_accompaniment.wav','harugakita_melody.wav','harugakita_fullness.wav']},momiji:{name:'紅葉（もみじ）',files:['momiji_ambient.wav','momiji_fragments.wav','momiji_rhythm.wav','momiji_inner.wav','momiji_accompaniment.wav','momiji_melody.wav','momiji_fullness.wav']},tanabata:{name:'たなばたさま',files:['tanabata_ambient.wav', 'tanabata_fragments.wav', 'tanabata_rhythm.wav', 'tanabata_inner.wav', 'tanabata_accompaniment.wav', 'tanabata_melody.wav', 'tanabata_fullness.wav']},yuki:{name:'雪',files:['yuki_ambient.wav','yuki_fragments.wav','yuki_rhythm.wav','yuki_inner.wav','yuki_accompaniment.wav','yuki_melody.wav','yuki_fullness.wav']}};
+const $=id=>document.getElementById(id);const log=s=>{$('log').textContent=(new Date().toLocaleTimeString()+' '+s+'\n'+$('log').textContent).slice(0,900)};
+let choice='furusato',ready='',ctx=null,buffers=[],sources=[],gains=[],master=null,startAt=0,offset=0,playing=false,noteActive=false,lastNoteOff=0,releaseTimer=null,smoothed=14,progress=0,midi=null,testing=false;
+const low=14,high=40;
+for(let i=0;i<7;i++){let e=document.createElement('div');e.className='seg';$('bar').appendChild(e)}
+let quiz=false, pool=new Set(), busy=false, lastSong='';
+const cards=[...document.querySelectorAll('.song')];
+function showGenres(){
+ if(playing)halt(true);
+ for(const id of ['genrePick','genreSongs','again','draw'])$(id).hidden=true;
+ $('modes').hidden=false;$('guide').textContent=$('loading').textContent='';
+}
+function chooseMode(q){
+ quiz=q;$('modes').hidden=true;$('again').hidden=false;
+ $('guide').textContent=q?'好きな曲を２曲以上選んでください。':'聴きたい１曲を選んでください。';
+ $('genreSongs').hidden=false;$('backGenres').hidden=true;
+ $('genreHeading').textContent='';$('folkSongs').hidden=false;
+ $('draw').hidden=!q;refreshPool()
+}
+function refreshPool(){
+ cards.forEach(b=>{let on=quiz&&pool.has(b.dataset.song);b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on)});
+ $('draw').disabled=pool.size<2;$('draw').textContent=pool.size<2?'あと'+(2-pool.size)+'曲選んでください':pool.size+'曲からおまかせ　→'
+}
+function revealSong(){$('answer').textContent='♪ '+SONGS[choice].name;$('reveal').hidden=true}
+async function prepare(id){
+ if(busy)return;busy=true;choice=id;qi=0;updateQuestion();
+ $('memorySong').textContent=SONGS[id].name;
+ $('answer').textContent='どんな曲が聴こえるかな？';$('reveal').hidden=false;if(!quiz)revealSong();
+ const area=document.querySelector('[data-page="choose"]');area.inert=true;
+ $('guide').textContent='音楽を準備しています…';window.scrollTo(0,0);
+  let heading=document.querySelector('[data-page="'+name+'"] h2');
+  if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+ try{await loadSelectedSong();if(ready===id)lastSong=id}
+ finally{area.inert=false;busy=false;$('guide').textContent=ready?'': '読み込めませんでした。通信を確認してもう一度お試しください。'}
+}
+$('draw').onclick=()=>{let choices=[...pool].filter(x=>x!==lastSong);prepare(choices[Math.floor(Math.random()*choices.length)])};
+cards.forEach(b=>b.onclick=()=>{let id=b.dataset.song;if(!quiz)return prepare(id);if(pool.has(id))pool.delete(id);else pool.add(id);refreshPool()});
+$('guess').onclick=()=>chooseMode(true);$('known').onclick=()=>chooseMode(false);$('again').onclick=showGenres;
+
+$('backGenres').onclick=()=>chooseMode(false);
+function setStatus(s){$('status').textContent=s}
+function clamp(x){return Math.max(0,Math.min(1,x))}
+function fade(p,a,b,max){return max*clamp((p-a)/(b-a))}
+function volumes(p){if(ready==='gondola'&&p>=6/7)return [0.1, 0.35, 0.28, 0.35, 0.4, 0.65, 0.4];if(ready==='kirakira'&&p>=6/7)return [0.1, 0.35, 0.28, 0.35, 0.4, 0.65, 0.4];if(ready==='tanabata'&&p>=6/7)return [0.1, 0.35, 0.28, 0.35, 0.4, 0.65, 0.4];if(ready==='harugakita' && p>=6/7)return [.10,.35,.28,.35,.40,.45,.40];if(ready==='canon'){let stage=Math.min(7,Math.max(1,Math.floor(clamp(p)*7)+1));return [.58,.26,.17,.14,.13,.11,.10].map((v,i)=>i<stage?v:0)};if(ready==='elise')return [0.28,fade(p,.08,.28,.32),fade(p,.22,.43,.30),fade(p,.38,.60,.31),fade(p,.52,.75,.40),fade(p,.68,.91,.46),fade(p,.83,1,.33)];return [Math.max(.10,.70-p*.60),fade(p,.10,.40,.35),fade(p,.28,.62,.28),fade(p,.45,.75,.35),fade(p,.55,.80,.40),fade(p,.70,.95,.45),fade(p,.85,1,.40)]}
+
+function update(p){progress=clamp(p);let v=volumes(progress);if(ctx)gains.forEach((g,i)=>g.gain.setTargetAtTime(v[i],ctx.currentTime,.055));let stage=Math.min(7,Math.max(1,Math.floor(progress*7)+1));document.querySelectorAll('.seg').forEach((e,i)=>e.classList.toggle('on',i<stage));if(stage===7&&!document.querySelector('[data-page=touch]').hidden)revealSong();$('cc').textContent='音楽の変化：'+stage+' / 7'}
+function halt(reset=false){if(playing){offset=(offset+ctx.currentTime-startAt)%buffers[0].duration;sources.forEach(s=>{try{s.stop()}catch(e){}})}sources=[];playing=false;if(reset)offset=0;$('playstate').textContent=reset?'停止中':'一時停止中'}
+async function play(){if(!ready||!buffers.length){setStatus('先に曲を選んでください。');return}await ctx.resume();if(playing)return;startAt=ctx.currentTime;sources=buffers.map((buf,i)=>{let s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.connect(gains[i]);s.start(0,offset%buf.duration);return s});playing=true;$('playstate').textContent='♪ 再生中'}
+async function loadSelectedSong(){try{if(testing){testing=false;$('test').textContent='▶ 音のテスト'};halt(true);ready='';$('loading').textContent='音源を読み込み中…（通信環境によって時間がかかります）';if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();let compressor=ctx.createDynamicsCompressor();compressor.threshold.value=-16;compressor.ratio.value=4;const peakGuard=ctx.createWaveShaper();const curve=new Float32Array(8193);
+for(let i=0;i<curve.length;i++){const x=2*i/(curve.length-1)-1;const a=Math.abs(x)*2.2;curve[i]=Math.sign(x)*(a<=.7?a:.7+.27*(1-Math.exp(-(a-.7)/.27)));}
+peakGuard.curve=curve;compressor.connect(peakGuard);peakGuard.connect(ctx.destination);master=ctx.createGain();master.gain.value=.85;master.connect(compressor)}await ctx.resume();const song=choice;const results=await Promise.all(SONGS[song].files.map(async f=>{let r=await fetch('./'+f+(song==='elise'?'?v=elise-opening24':song==='harugakita'?'?v=harugakita-b1fb72e':'?v=music-ui-20261013'));if(!r.ok)throw Error(f+' が見つかりません (HTTP '+r.status+')');return await ctx.decodeAudioData(await r.arrayBuffer())}));buffers=results;gains.forEach(g=>g.disconnect());gains=buffers.map(()=>{let g=ctx.createGain();g.gain.value=0;g.connect(master);return g});ready=song;offset=0;update(0);$('loading').textContent='✓ 「'+SONGS[song].name+'」の7音源を準備できました！';$('playstate').textContent='再生待ち';log('Loaded '+song); showPage('connect')}catch(e){$('loading').textContent='読み込みエラー：'+e.message;log('ERROR '+e.message)}}
+function onMidi(ev){if(document.querySelector('[data-page="touch"]').hidden)return;if(!activeTouchInput||ev.currentTarget!==activeTouchInput)return;const d=ev.data||[],status=d[0]&0xF0,number=d[1],value=d[2];if(status===0xB0&&number===90){smoothed+=.12*(value-smoothed);let p=clamp((smoothed-low)/(high-low));update(p);return}if(status===0x90&&value>0){noteActive=true;clearTimeout(releaseTimer);if(!testing)play().catch(e=>log('play error '+e.message));log('note on '+number)}else if(status===0x80||(status===0x90&&value===0)){noteActive=false;clearTimeout(releaseTimer);releaseTimer=setTimeout(()=>{if(!noteActive&&!testing)halt(false)},250);log('note off '+number)}}
+// 接続完了はTouchMe本体のMIDI入力が存在し、open()が成功した場合のみ表示する。
+let activeTouchInput=null;
+let connectionAttempt=0;
+function isTouchMeInput(input){return /touch\s*me/i.test(input.name||'')}
+function disconnectTouch(){
+  if(activeTouchInput){activeTouchInput.onmidimessage=null;activeTouchInput=null}
+  noteActive=false;clearTimeout(releaseTimer);
+  if(!testing&&playing)halt(false);
+  setStatus('○ 未接続｜TouchMeを接続してください。');
+  $('connect').textContent='TouchMeを接続する';
+  $('continueTouch').disabled=true;
+}
+async function refreshTouchConnection(){
+  if(!midi)return;
+  const attempt=++connectionAttempt;
+  const available=Array.from(midi.inputs.values()).filter(input=>input.state==='connected'&&isTouchMeInput(input));
+  const input=available[0];
+  if(!input){disconnectTouch();log('TouchMe MIDI input not found');return}
+  if(activeTouchInput&&activeTouchInput.id!==input.id){activeTouchInput.onmidimessage=null;activeTouchInput=null}
+  setStatus('◌ TouchMeの接続を確認中…');
+  try{
+    if(typeof input.open==='function')await input.open();
+    if(attempt!==connectionAttempt)return;
+    if(input.state!=='connected') {disconnectTouch();return}
+    // MIDI入力を開けた場合だけ接続完了。接触の検出は次のMIDI信号で行う。
+    if(input.connection&&input.connection!=='open'){
+      setStatus('○ TouchMeを認識しましたが、入力を開けませんでした。接続を確認してください。');return;
+    }
+    activeTouchInput=input;
+    input.onmidimessage=onMidi;
+    setStatus('✓ TouchMe 接続完了！');$('continueTouch').disabled=false;
+    $('connect').textContent='✓ 接続完了';
+    log('TouchMe connected: '+(input.name||''));
+  }catch(e){
+    if(attempt!==connectionAttempt)return;
+    disconnectTouch();setStatus('○ 接続できませんでした。TouchMeをつなぎ直してください。');log('MIDI open error: '+e.message)
+  }
+}
+$('connect').onclick=async()=>{
+  if(!navigator.requestMIDIAccess){setStatus('○ 未接続｜このブラウザはWeb MIDI非対応です。MIDIWeb Browserで開いてください。');return}
+  try{
+    setStatus('◌ MIDI接続を確認しています…');
+    if(!midi){midi=await navigator.requestMIDIAccess({sysex:false});midi.onstatechange=()=>{refreshTouchConnection().catch(e=>log(e.message))}}
+    await refreshTouchConnection();
+  }catch(e){disconnectTouch();setStatus('○ 接続エラー｜'+e.message)}
+};
+$('test').onclick=async()=>{if(!ready){setStatus('先に曲を準備してください。');return}testing=!testing;if(testing){update(1);await play();$('test').textContent='⏸ テストを止める'}else{halt(false);$('test').textContent='▶ 音のテスト'}};
+$('stop').onclick=()=>{testing=false;noteActive=false;clearTimeout(releaseTimer);halt(true);$('test').textContent='▶ 音のテスト'};
+const QUESTIONS={
+  gondola:['若い頃、好きだった映画や歌はありますか？', '誰かと待ち合わせをした、懐かしい場所はありますか？', 'この曲を聴いて、どんな人や景色を思い出しましたか？'],
+  kirakira:['星空を見上げたのは、どんな場所でしたか？', '誰かと夜空を見上げた思い出はありますか？', '夏の夜と聞くと、どんな景色を思い出しますか？'],
+  canon:['この曲を聴いて、どんな風景が思い浮かびますか？','昔、ピアノや楽器に触れた思い出はありますか？','家族や友人と音楽を楽しんだことはありますか？','思い出に残っている演奏会や行事はありますか？','昔好きだった音楽はどんな曲ですか？'],
+  yuki:['子どもの頃、雪が降るとどんな遊びをしましたか？','雪の日の学校や通学の思い出はありますか？','冬になると家族でどんなことをしていましたか？','昔住んでいた町では雪がよく降りましたか？','冬の景色で特に懐かしいものはありますか？'],
+  tanabata:['子どもの頃、七夕にどんなお願いごとをしましたか？','短冊や飾りを誰かと作った思い出はありますか？','夏の夜空をどこで見たか覚えていますか？'],
+  momiji:[
+    '秋になると、どんな景色を思い出しますか？',
+    '子どもの頃、紅葉を見に行った思い出はありますか？',
+    '秋の遠足や運動会で、印象に残っていることはありますか？',
+    '家族や友人と出かけた秋の場所を教えてください。',
+    '昔住んでいた町の秋は、どんな様子でしたか？'
+  ],
+  harugakita:[
+    '春が来たと感じるのは、どんなときですか？',
+    '子どもの頃、春にはどんな遊びをしていましたか？',
+    '春の学校行事で思い出に残っていることはありますか？',
+    '昔、春になると家族や友達とどこへ出かけましたか？',
+    '春の花や風景で、懐かしく感じるものはありますか？'
+  ],
+  furusato:[
+    'この曲を聴いて、どんなふるさとの風景を思い出しましたか？',
+    '子どもの頃は、どんな場所で遊んでいましたか？',
+    '学校に通っていた頃の思い出を教えてください。',
+    '家族と過ごした懐かしい時間を覚えていますか？',
+    '昔の町並みや夕暮れの景色で、心に残っている場所はありますか？'
+  ],
+  elise:[
+    'この音楽を聴いて、どんな景色が浮かびましたか？',
+    '子どもの頃、どんな遊びをしていましたか？',
+    '学校で音楽を聴いたり歌ったりした思い出はありますか？',
+    '家族と一緒に聴いた音楽の思い出はありますか？',
+    '昔の町で聴いた音楽や、懐かしい夜の思い出はありますか？'
+  ]
+};
+let qi=0;
+function updateQuestion(){
+  const questions=['どんな気分になりましたか？',...(QUESTIONS[choice]||[])];
+  qi%=questions.length;
+  $('prevq').disabled=qi===0;
+  $('nextq').textContent=qi===questions.length-1?'おわる':'次の質問へ →';
+  $('question').textContent=questions[qi];
+  $('qcount').textContent='質問 '+(qi%questions.length+1)+' / '+questions.length;
+}
+$('prevq').onclick=()=>{if(qi>0){qi--;updateQuestion()}};
+
+const wishes=[
+ '今日のふれあいが、\n新しい思い出になりますように。',
+ '今日のメロディーが、\n明日も心に響きますように。',
+ '一緒に奏でた音のぬくもりが、\n心にそっと残りますように。',
+ '今日のお話の続きは、\nまた音楽を聴きながら。',
+ '次はどんな曲でしょう。\nまた一緒に奏でましょう。'
+];
+let wishIndex=-1;
+try{const prev=Number(localStorage.getItem('remelo.wish')??-1);if(Number.isInteger(prev)&&prev>=0&&prev<wishes.length)wishIndex=prev}catch{}
+$('nextq').onclick=()=>{
+ if(qi<(QUESTIONS[choice]||[]).length){qi++;updateQuestion();return}
+ wishIndex=(wishIndex+1)%wishes.length;
+ try{localStorage.setItem('remelo.wish',String(wishIndex))}catch{}
+ $('parting').textContent=wishes[wishIndex];showPage('finish')
+};
+$('moreMusic').onclick=()=>{showGenres();showPage('choose')};
+$('returnHome').onclick=()=>showPage('welcome');
+
+
+// Five screens including welcome; caregiver selects song, then separate TouchMe connection
+let demoMode=false;const pages=['welcome','choose','connect','touch','memories','finish'];
+function showPage(name){
+  if(!pages.includes(name))return;if(name!=='touch'&&playing)halt(true);if(name==='memories')revealSong();
+  document.querySelectorAll('[data-page]').forEach(el=>{el.hidden=(el.dataset.page!==name)});
+  document.querySelectorAll('[data-progress]').forEach(el=>el.textContent=['welcome','finish'].includes(name)?'':('STEP '+(['choose','connect','touch','memories'].indexOf(name)+1)+' / 4'));
+  window.scrollTo(0,0);
+  let heading=document.querySelector('[data-page="'+name+'"] h2');
+  if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+}
+$('begin').onclick=()=>{showGenres();showPage('choose')};
+$('backWelcome').onclick=()=>showPage('welcome');
+$('backChoose').onclick=()=>{if(testing){$('stop').click()}showGenres();showPage('choose')};
+$('changeSongTouch').onclick=()=>{if(testing)$('stop').click();showGenres();showPage('choose')};
+$('backConnect').onclick=()=>{if(testing)$('stop').click();showPage('connect')};
+$('continueTouch').onclick=()=>{if(!activeTouchInput)return;demoMode=false;$('demoLevels').hidden=true;showPage('touch');update(0);};
+$('demoTouch').onclick=()=>{demoMode=true;$('demoLevels').hidden=false;showPage('touch');update(0);};
+document.querySelectorAll('[data-level]').forEach(b=>b.onclick=async()=>{if(!demoMode)return;let n=Number(b.dataset.level);update((n-1+.25)/7);document.querySelectorAll('[data-level]').forEach(x=>x.classList.toggle('selected',x===b));if(!testing){testing=true;$('test').textContent='⏸ テストを止める';await play();}});
+$('goMemories').onclick=()=>{if(testing){$('stop').click()}showPage('memories')};
+$('backTouch').onclick=()=>showPage('touch');
+$('relisten').onclick=()=>showPage('touch');
+$('newSong').onclick=()=>{if(testing){$('stop').click()}showGenres();showPage('choose')};
+
+const MEMORY_SCENE_IMAGES=[];const MEMORY_ALT={
+ furusato:['ふるさとの風景を思い浮かべる二人','子どもの頃の遊びを思い出す二人','学校や昔の街並みを思い出す二人','一緒に過ごした人を思い出す二人','懐かしい夜の風景を思い出す二人'],
+ elise:['音楽から浮かぶ風景','子どもの頃の思い出','学校での音楽の思い出','大切な人との思い出','心に残る音楽の情景']
+};
+
+const scenes={
+gondola:['cinema','clock','pair town'],
+kirakira:['night hill','night pair','night fireworks'],
+yuki:['snow snowman','snow school','snow family','snow town','snow hill'],
+tanabata:['night bamboo','paper','night bamboo hill'],
+momiji:['fall hill','fall pair','fall flags','fall picnic','fall town'],
+harugakita:['spring blooms','spring kite','spring school','spring picnic','spring hill'],
+furusato:['hill','kite','school','family','town'],
+canon:['hill','piano','pair music','flags music','music'],
+elise:['hill','kite','school music','family music','night town music']};
+function drawScene(){
+ const id=qi?scenes[choice]?.[qi-1]||'hill':'music';
+ const has=k=>id.split(' ').includes(k),night=has('night'),snow=has('snow'),fall=has('fall'),spring=has('spring');
+ const C=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',
+ P=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>',
+ R=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>',
+ G=(x,y,z,a)=>'<g transform="translate('+x+' '+y+') scale('+z+')">'+a+'</g>';
+ const cream='#fff4d8',red='#b85841',dark='#634538',green='#567563',gold='#edb359',sky=night?'#494d78':snow?'#c5dce7':spring?'#f8ded2':'#f9d7a7';
+ const tree=fall?'#c96838':spring?'#e5979b':snow?'#668798':night?'#313e5e':'#798554';
+ let scene='';
+ $('scene').parentElement.style.setProperty('--horizon',sky);
+ scene+=night?P('M258 13A19 19 0 1 0 282 37A18 18 0 0 1 258 13Z',cream):C(264,31,19,cream);
+ const star=P('M0 -6Q1 -1 5 0Q1 1 0 6Q-1 1-5 0Q-1-1 0-6',cream);
+ for(let i=0;i<27;i++){
+ let x=(i*83+17)%350,y=(i*37+9)%78;
+ if(night||snow)scene+=G(x,y,i%3===0?1:.55,snow?C(0,0,2,'white'):star);
+ if((spring||fall)&&i%2)scene+=G(x,y,.8,P('M0 0Q8 -1 9 -6Q0 -6 0 0',fall?red:'#ed9c99'));
+ }
+ scene+=P('M0 57Q55 26 119 61T238 61T360 47V115H0Z',night?'#67648a':snow?'#e4f1f4':fall?'#d99754':spring?'#ebb5ab':'#d3b88a')+P('M0 68Q67 48 174 83T360 57V115H0Z',night?'#354766':snow?'#f8fbfc':fall?'#b98242':'#aab07e');
+ function pine(x,y,z,c){return G(x,y,z,R(-2,-34,4,34,dark)+P('M-15 -12Q-13 -56 0 -56T15 -12Z',c)+(snow?P('M-12 -34Q-6 -79 10 -41Z','white'):''))}
+ scene+=pine(39,89,.76,tree)+pine(61,93,1.08,tree)+pine(302,85,.9,tree)+pine(321,89,.65,tree);
+ const home=R(-21,-32,42,32,cream)+P('M-27 -31L0 -52 27 -31Z',snow?'white':red)+R(-4,-18,9,18,dark)+R(-16,-23,8,9,gold)+R(9,-23,8,9,gold);
+ if(has('hill'))scene+=G(104,86,.73,home)+P('M157 107Q240 84 175 78Q223 85 129 105',cream);
+ if(has('town'))for(let i=0;i<5;i++)scene+=G(96+42*i,88+4*(i%2),i%2?1.1:.83,home);
+ const people=G(0,0,1,R(-16,-38,32,43,'#c77b61',14)+C(0,-46,14,dark)+R(14,-43,32,49,'#819684',14)+C(30,-51,15,'#55413a'));
+ if(has('pair'))scene+=G(166,94,1,people)+R(127,78,105,9,'#885b43',3)+R(137,86,6,14,dark)+R(214,86,6,14,dark);
+ if(has('school'))scene+=R(118,46,124,45,cream)+R(112,40,136,7,red)+R(160,28,40,64,'#f7e0b5')+P('M151 30L180 10 209 30Z',red)+C(180,44,10,'white')+P('M179 36h2v7l6 3-1 2-7-3Z',dark)+R(171,68,18,24,dark)+[127,143,208,224].map(x=>R(x,56,10,18,'#78a0a1')).join('');
+ if(has('snowman'))scene+=C(180,75,28,'white')+C(180,37,20,'white')+R(166,7,28,16,red,3)+C(173,34,2,dark)+C(186,34,2,dark)+P('M180 38l12 3-12 2Z',gold)+R(160,51,40,8,red,4)+R(187,53,8,22,red,3)+C(180,69,3,dark)+C(180,81,3,dark);
+ if(has('fireworks'))for(let i=0;i<16;i++)scene+='<g transform="translate(165 45) rotate('+i*22.5+')">'+R(-1,-38,2,21,i%2?gold:'#ffb6a4',1)+C(0,-42,1.5,cream)+'</g>';
+ if(has('family'))scene+=G(136,90,.88,people)+G(204,90,.8,people)+P('M138 64H224L245 99H116Z','#d99761')+R(129,61,105,8,dark,4)+[160,180,200].map(x=>C(x,56,6,'#ffac35')).join('');
+ if(has('music'))scene+=G(176,36,.91,P('M0 39C-81 -9 -22 -46 0 -18C22 -46 81 -9 0 39',red))+[112,233].map((x,i)=>G(x,54-i*16,1,C(0,0,7,green)+P('M4 0V-30L20 -24V-16L8 -21V0Z',green))).join('');
+ if(has('cinema'))scene+=R(127,46,73,43,dark,6)+C(143,30,19,dark)+C(184,30,19,dark)+[143,184].map(x=>C(x,30,8,cream)).join('')+P('M202 57L226 42V87L202 77Z',red);
+ if(has('clock'))scene+=R(176,44,8,51,dark)+C(180,37,29,green)+C(180,37,23,cream)+P('M178 19h4v17l13 7-2 4-15-9Z',dark)+R(127,86,106,7,green);
+ if(has('paper')||has('bamboo')||has('flags')){
+ scene+=P('M55 5Q180 54 304 6Q180 59 55 5',has('bamboo')?'#aac786':green);
+ for(let i=0;i<7;i++){
+ let c=[red,gold,'#729f9a','#dd96ab','#7988b0',red,gold][i];
+ scene+=G(78+i*34,30-2*(i-3)**2,1,has('flags')?P('M-14 0H14L0 25Z',c):R(-7,0,14,31+i%3*8,c)+C(0,4,2,cream));
+ }
+ if(has('bamboo'))scene+=P('M58 90Q109 27 184 0Q115 28 58 90M89 52Q78 29 124 26Q118 42 89 52M112 35Q153 28 159 51Z','#91b479');
+ }
+ if(has('kite'))scene+=P('M142 88Q200 70 186 45Q202 71 142 88',dark)+P('M162 29L178 7L207 19L186 52Z',red)+P('M178 7L186 52L207 19Z',cream);
+ if(has('picnic'))scene+=P('M102 96L132 62H222L264 96Z',cream)+R(156,57,48,28,'#ba7547',4)+P('M161 58C161 22 201 22 201 58H196C196 30 166 30 166 58Z',dark)+C(218,74,8,red);
+ if(has('blooms'))for(let i=0;i<5;i++){
+ let x=107+36*i,y=43+i%2*21;
+ scene+=R(x-2,y,4,43,green);
+ for(let j=0;j<5;j++)scene+=C(x+10*Math.cos(j*1.257),y+10*Math.sin(j*1.257),8,i%2?cream:'#d97e85');
+ scene+=C(x,y,6,gold)}
+ $('scene').innerHTML=scene+P('M-2 91Q100 112 182 98T362 90V118H-2Z','white');
+}
+
+const originalUpdateQuestion=updateQuestion;
+updateQuestion=function(){
+ originalUpdateQuestion();drawScene();
+
+};
+updateQuestion();showPage('welcome');
+// LED連動：WindowsはUSB、iPhoneはBluetooth MIDI。
+const ledButton = document.createElement('button');
+ledButton.type = 'button';
+ledButton.className = 'primary';
+const ledConnection = document.createElement('div');
+ledConnection.className = 'led-connection';
+ledButton.textContent = navigator.serial ? 'LEDを接続する' : 'BluetoothでLEDを接続する';
+const ledStatus = document.createElement('div');
+ledStatus.className = 'status';
+ledStatus.textContent = '○ 未接続｜LEDを接続すると、演奏に合わせて光ります。';
+ledStatus.setAttribute('role', 'status');
+ledConnection.append(ledButton, ledStatus);
+document.getElementById('continueTouch').before(ledConnection);
+
+let usbLedWriter = null, usbLedPort = null, bluetoothLed = null;
+let lastLedLevel = -1;
+function sendLedLevel(level) {
+    if ((!usbLedWriter && !bluetoothLed) || level === lastLedLevel) return;
+    lastLedLevel = level;
+    if (bluetoothLed) {
+        try {
+            if (bluetoothLed.state === 'disconnected') throw Error('切断');
+            bluetoothLed.send([0xbf, 119, level]);
+        } catch (error) {
+            bluetoothLed = null;
+            stopRainbow();
+            lastLedLevel = -1;
+            ledButton.disabled = false;
+            ledButton.textContent = navigator.serial ? 'LEDを接続する' : 'BluetoothでLEDを接続する';
+            ledStatus.textContent = 'LEDとの接続が切れました。もう一度接続してください。';
+        }
+    } else {
+        usbLedWriter.write(new TextEncoder().encode(level + '\n')).catch(() => {
+            ledStatus.textContent = 'LED通信エラー：ページを開き直してください。';
+        });
+    }
+}
+let rainbowTimer = null;
+function stopRainbow() {
+    clearInterval(rainbowTimer);
+    rainbowTimer = null;
+}
+function syncLed() {
+    $('bar').classList.toggle('full',playing && Math.floor(progress*7)>=6);
+    const stage = playing ? Math.min(7, Math.floor(progress * 7) + 1) : 0;
+    if (stage !== 7 || !bluetoothLed) {
+        stopRainbow();
+        sendLedLevel(stage);
+        return;
+    }
+    if (rainbowTimer !== null) return;
+    let color = 1;
+    sendLedLevel(color);
+    if (!bluetoothLed) return;
+    rainbowTimer = setInterval(() => {
+        if (!bluetoothLed || !playing || progress * 7 < 6) {
+            stopRainbow();
+            return;
+        }
+        color = color % 7 + 1;
+        sendLedLevel(color);
+    }, 1000);
+}
+
+ledButton.onclick = async () => {
+    ledButton.disabled = true;
+    ledStatus.textContent = '◌ LEDの接続を確認中…';
+    lastLedLevel = -1;
+    try {
+        if (navigator.serial) {
+            usbLedPort = await navigator.serial.requestPort();
+            await usbLedPort.open({ baudRate: 115200 });
+            usbLedWriter = usbLedPort.writable.getWriter();
+        } else {
+            if (!navigator.requestMIDIAccess) {
+                throw Error('iPhoneではMIDIWeb Browserの中でこのページを開いてください。');
+            }
+            const access = midi || await navigator.requestMIDIAccess({sysex: false});
+            const output = Array.from(access.outputs.values()).find(p =>
+                p.state !== 'disconnected' && /TouchLight|TouchLED/i.test(p.name || ''));
+            if (!output) {
+                throw Error('MIDIWebのメニュー「Bluetooth MIDI」でTouchLightを接続し、ページに戻ってもう一度押してください。');
+            }
+            if (typeof output.open === 'function') await output.open();
+            bluetoothLed = output;
+            const onDisconnect = () => {
+                if (bluetoothLed === output && output.state === 'disconnected') {
+                    bluetoothLed = null;
+                    stopRainbow();
+                    lastLedLevel = -1;
+                    ledButton.disabled = false;
+            ledButton.textContent = navigator.serial ? 'LEDを接続する' : 'BluetoothでLEDを接続する';
+                    ledStatus.textContent = 'LEDとの接続が切れました。';
+                }
+            };
+            output.addEventListener?.('statechange', onDisconnect);
+        }
+        ledStatus.textContent = '✓ LED 接続完了！';
+        ledButton.textContent = '✓ 接続完了';
+        syncLed();
+    } catch (error) {
+        if (usbLedPort && !usbLedWriter) {
+            try { await usbLedPort.close(); } catch (_) {}
+            usbLedPort = null;
+        }
+        ledStatus.textContent = error.name === 'NotFoundError' ? 'LEDは未接続です。' : error.message;
+        ledButton.disabled = false;
+            ledButton.textContent = navigator.serial ? 'LEDを接続する' : 'BluetoothでLEDを接続する';
+    }
+};
+navigator.serial?.addEventListener?.('disconnect', e => {
+    if (e.target !== usbLedPort) return;
+    try { usbLedWriter?.releaseLock(); } catch (_) {}
+    usbLedWriter = null;
+    usbLedPort = null;
+    lastLedLevel = -1;
+    ledButton.disabled = false;
+            ledButton.textContent = navigator.serial ? 'LEDを接続する' : 'BluetoothでLEDを接続する';
+    ledStatus.textContent = 'LEDとの接続が切れました。';
+});
+
+if (new URLSearchParams(location.search).has('ledtest')) {
+    const panel = document.querySelector('[data-page="welcome"] .panel') ||
+        document.querySelector('[data-page="welcome"]');
+    panel.append(ledConnection);
+    for (const [label, level] of [['光らせる', 1], ['色を変える', 4], ['消す', 0]]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.onclick = () => {
+            if (!usbLedWriter && !bluetoothLed) {
+                ledStatus.textContent = '先にLEDを接続してください。';
+                return;
+            }
+            sendLedLevel(level);
+        };
+        panel.append(button);
+    }
+}
+
+const updateBeforeLed = update;
+update = function (p) {
+    updateBeforeLed(p);
+    syncLed();
+};
+const playBeforeLed = play;
+play = async function () {
+    await playBeforeLed();
+    syncLed();
+};
+const haltBeforeLed = halt;
+halt = function (reset) {
+    haltBeforeLed(reset);
+    syncLed();
+};
+</script><dialog id="helpSteps" aria-labelledby="gt"><h2 id="gt">楽しみ方</h2><article><svg aria-hidden="true" viewBox="0 0 80 80" stroke="#795546" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="40" cy="40" r="40" fill="#fae7de" stroke="none"/><ellipse cx="40" cy="42" rx="36" ry="24" fill="#fffaf1"/><path d="M24 29Q6 42 24 55M56 29Q74 42 56 55" stroke="#cf8975" stroke-width="9"/><path d="M26 47a14 14 0 0 1 28 0Z" fill="#ffdf89"/></svg><div><strong>1. 準備する</strong><b>2人のとき</b><br>それぞれ別のクッションに片手を置きます。<b style="display:block;margin-top:8px">3人以上のとき</b>左右のクッションに1人ずつ片手を置きます。ほかの人は、クッションに手を置いている人と手をつなぎます。</div></article><article><svg aria-hidden="true" viewBox="0 0 80 80" stroke="#795546" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="40" cy="40" r="40" fill="#fff0c9" stroke="none"/><path d="M28 52V26L57 19V45M28 33L57 26" stroke-width="4"/><ellipse cx="21" cy="53" rx="8" ry="6" fill="#dfa086"/><ellipse cx="50" cy="46" rx="8" ry="6" fill="#dfa086"/><path d="M16 21v10m-5-5h10M60 54v10m-5-5h10"/></svg><div><strong>2. 音楽を奏でる</strong>手をつないだり、腕や肩にそっとふれたり。ふれ方で音楽と光が変わります。</div></article><article><svg aria-hidden="true" viewBox="0 0 80 80" stroke="#795546" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="40" cy="40" r="40" fill="#e2eee3" stroke="none"/><path fill="#fffaf1" d="M15 46L9 54L11 39A23 17 0 1 1 15 46Z"/><path d="M20 32h18M20 38h10"/><path fill="#efb4a4" d="M58 59L69 65L66 54A18 14 0 1 0 58 59Z"/></svg><div><strong>3. 思い出を話す</strong>「思い出を話す」を押すと、質問が出ます。曲を聴いて浮かんだことを、自由にお話しください。</div></article><form method="dialog"><button class="primary">表紙に戻る</button></form></dialog><script>document.querySelector('#how').onclick=()=>document.querySelector('#helpSteps').showModal()</script></body></html>
