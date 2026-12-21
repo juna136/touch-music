@@ -252,6 +252,7 @@ function showGenres(){
  $('modes').hidden=false;$('guide').textContent=$('loading').textContent='';
 }
 function chooseMode(q){
+ if(q) pool.clear();
  quiz=q;$('modes').hidden=true;$('again').hidden=false;
  $('guide').textContent=q?'好きな曲を２曲以上選んでください。':'聴きたい１曲を選んでください。';
  $('genreSongs').hidden=false;$('backGenres').hidden=true;
